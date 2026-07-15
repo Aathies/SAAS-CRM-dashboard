@@ -60,7 +60,6 @@ export const ProfileForm: React.FC = () => {
     toast.success('Profile saved successfully', {
       description: 'Your changes have been updated.'
     });
-    // Re-synchronize values to make form clean again
     reset({
       name: data.name,
       email: data.email,
@@ -87,14 +86,14 @@ export const ProfileForm: React.FC = () => {
       {/* Avatar Preview Section */}
       <div className="flex flex-col sm:flex-row items-center gap-5 pb-2">
         <div className="relative group select-none">
-          <div className="h-20 w-20 rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-800 overflow-hidden flex items-center justify-center bg-slate-50 dark:bg-slate-900 group-hover:border-primary transition-colors">
+          <div className="h-20 w-20 rounded-2xl border-2 border-dashed border-slate-200 overflow-hidden flex items-center justify-center bg-slate-50 group-hover:border-primary transition-colors">
             {avatarPreview ? (
               <img src={avatarPreview} alt="Avatar Preview" className="h-full w-full object-cover" />
             ) : (
               <User className="h-8 w-8 text-slate-400" />
             )}
           </div>
-          <label className="absolute -bottom-1.5 -right-1.5 h-7 w-7 rounded-xl bg-primary text-white flex items-center justify-center cursor-pointer shadow-lg shadow-indigo-500/20 border border-white dark:border-slate-900 hover:scale-105 active:scale-95 transition-transform duration-100">
+          <label className="absolute -bottom-1.5 -right-1.5 h-7 w-7 rounded-xl bg-primary text-white flex items-center justify-center cursor-pointer shadow-lg shadow-indigo-500/20 border border-white hover:scale-105 active:scale-95 transition-transform duration-100">
             <Camera className="h-3.5 w-3.5" />
             <input
               type="file"
@@ -104,9 +103,9 @@ export const ProfileForm: React.FC = () => {
             />
           </label>
         </div>
-        <div className="text-center sm:text-left">
-          <h4 className="text-sm font-bold text-slate-800 dark:text-slate-200">Profile Photo</h4>
-          <p className="text-xs text-slate-400 dark:text-slate-500 mt-1 max-w-[240px]">
+        <div className="text-center sm:text-left font-sans">
+          <h4 className="text-sm font-bold text-slate-800">Profile Photo</h4>
+          <p className="text-xs text-slate-400 mt-1 max-w-[240px]">
             Upload a PNG/JPG. Max file size: 2MB. Preview only.
           </p>
         </div>

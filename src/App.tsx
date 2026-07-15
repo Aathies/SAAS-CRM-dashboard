@@ -10,6 +10,11 @@ import { Dashboard } from './pages/Dashboard';
 import { Customers } from './pages/Customers';
 import { Orders } from './pages/Orders';
 import { Settings } from './pages/Settings';
+import { Pipeline } from './pages/Pipeline';
+import { Billing } from './pages/Billing';
+import { Automations } from './pages/Automations';
+import { Team } from './pages/Team';
+import { Communication } from './pages/Communication';
 import { ErrorBoundary } from './components/layout/ErrorBoundary';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 
@@ -24,7 +29,7 @@ const ProtectedRoute: React.FC = () => {
   }
 
   return (
-    <div className="flex min-h-screen bg-slate-50 dark:bg-[#0B0E14] transition-colors duration-200">
+    <div className="flex min-h-screen bg-slate-50">
       {/* Navigation Sidebar */}
       <Sidebar />
       
@@ -86,38 +91,15 @@ const AnimatedRoutes: React.FC = () => {
 
         {/* Dashboard Pages */}
         <Route element={<ProtectedRoute />}>
-          <Route
-            path="/dashboard"
-            element={
-              <PageWrapper>
-                <Dashboard />
-              </PageWrapper>
-            }
-          />
-          <Route
-            path="/customers"
-            element={
-              <PageWrapper>
-                <Customers />
-              </PageWrapper>
-            }
-          />
-          <Route
-            path="/orders"
-            element={
-              <PageWrapper>
-                <Orders />
-              </PageWrapper>
-            }
-          />
-          <Route
-            path="/settings"
-            element={
-              <PageWrapper>
-                <Settings />
-              </PageWrapper>
-            }
-          />
+          <Route path="/dashboard" element={<PageWrapper><Dashboard /></PageWrapper>} />
+          <Route path="/customers" element={<PageWrapper><Customers /></PageWrapper>} />
+          <Route path="/orders" element={<PageWrapper><Orders /></PageWrapper>} />
+          <Route path="/pipeline" element={<PageWrapper><Pipeline /></PageWrapper>} />
+          <Route path="/billing" element={<PageWrapper><Billing /></PageWrapper>} />
+          <Route path="/automations" element={<PageWrapper><Automations /></PageWrapper>} />
+          <Route path="/team" element={<PageWrapper><Team /></PageWrapper>} />
+          <Route path="/communication" element={<PageWrapper><Communication /></PageWrapper>} />
+          <Route path="/settings" element={<PageWrapper><Settings /></PageWrapper>} />
         </Route>
 
         {/* Catch-all redirects */}
@@ -128,10 +110,9 @@ const AnimatedRoutes: React.FC = () => {
 };
 
 // ==========================================
-// ONE-TIME DATA MIGRATION — clear old sample data from localStorage
-// Bump STORE_VERSION whenever a breaking schema change is made
+// ONE-TIME DATA MIGRATION
 // ==========================================
-const STORE_VERSION = 'v2.0-clean';
+const STORE_VERSION = 'v2.1-light';
 if (localStorage.getItem('pulse-crm-store-version') !== STORE_VERSION) {
   localStorage.removeItem('pulse-crm-store');
   localStorage.setItem('pulse-crm-store-version', STORE_VERSION);
@@ -143,34 +124,8 @@ if (localStorage.getItem('pulse-crm-store-version') !== STORE_VERSION) {
 export const App: React.FC = () => {
   const settings = useStore((state) => state.settings);
 
-  // Sync theme & accent configurations on startup
+  // Apply accent color only (theme is permanently light)
   useEffect(() => {
-    const applyTheme = (theme: string) => {
-      const html = window.document.documentElement;
-      html.classList.remove('light', 'dark');
-      document.body.classList.remove('light', 'dark');
-
-      const resolved =
-        theme === 'system'
-          ? window.matchMedia('(prefers-color-scheme: dark)').matches
-            ? 'dark'
-            : 'light'
-          : theme;
-
-      html.classList.add(resolved);
-      document.body.classList.add(resolved);
-    };
-
-    applyTheme(settings.theme);
-
-    // Listen for OS-level theme changes when in system mode
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleSystemChange = () => {
-      if (settings.theme === 'system') applyTheme('system');
-    };
-    mq.addEventListener('change', handleSystemChange);
-
-    // 2. Accent color variables
     const colorHslMap: Record<string, string> = {
       indigo: '243.4 75.4% 58.6%',
       violet: '262.1 95.5% 62.2%',
@@ -183,9 +138,7 @@ export const App: React.FC = () => {
     if (hslVal) {
       document.documentElement.style.setProperty('--primary', hslVal);
     }
-
-    return () => mq.removeEventListener('change', handleSystemChange);
-  }, [settings.theme, settings.accentColor]);
+  }, [settings.accentColor]);
 
   const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID || "333333333333-mockclientid.apps.googleusercontent.com";
 
@@ -196,7 +149,7 @@ export const App: React.FC = () => {
           <AnimatedRoutes />
           <Toaster
             position="bottom-right"
-            theme={settings.theme === 'system' ? 'light' : settings.theme}
+            theme="light"
             closeButton
             richColors
           />

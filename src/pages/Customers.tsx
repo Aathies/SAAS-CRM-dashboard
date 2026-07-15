@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Search, ChevronDown, Plus, Download, Upload, Filter, Trash2, Tag, ChevronRight, X, MessageSquare, ClipboardList, Briefcase, Calendar, Users, UserCheck, UserPlus2, UserX } from 'lucide-react';
+import { Search, Plus, Download, Upload, Trash2, Tag, ChevronRight, X, MessageSquare, Briefcase, Users, UserCheck, UserPlus2, UserX } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useStore } from '../store';
-import type { Customer, Note } from '../types';
+import type { Customer } from '../types';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
 import { Badge } from '../components/ui/Badge';
@@ -16,7 +16,6 @@ export const Customers: React.FC = () => {
   const customers = useStore((state) => state.customers);
   const orders = useStore((state) => state.orders);
   const addCustomer = useStore((state) => state.addCustomer);
-  const deleteCustomer = useStore((state) => state.deleteCustomer);
   const bulkDeleteCustomers = useStore((state) => state.bulkDeleteCustomers);
   const bulkTagCustomers = useStore((state) => state.bulkTagCustomers);
   const addNoteToCustomer = useStore((state) => state.addNoteToCustomer);
@@ -116,7 +115,6 @@ export const Customers: React.FC = () => {
       let aVal = a[sortField];
       let bVal = b[sortField];
 
-      // Handle undefined
       if (aVal === undefined) return 1;
       if (bVal === undefined) return -1;
 
@@ -192,7 +190,6 @@ export const Customers: React.FC = () => {
   const handleExportCSV = () => {
     if (filteredAndSorted.length === 0) return;
     
-    // Header
     const headers = ['ID', 'Name', 'Company', 'Email', 'Phone', 'Status', 'LTV', 'Last Contact', 'Tags'];
     const rows = filteredAndSorted.map(c => [
       c.id,
@@ -235,9 +232,8 @@ export const Customers: React.FC = () => {
         }
 
         const newCustomers: Customer[] = [];
-        // simple parsing
         for (let i = 1; i < lines.length; i++) {
-          const cols = lines[i].split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/); // split by comma, respecting quotes
+          const cols = lines[i].split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
           if (cols.length >= 4) {
             const name = cols[1]?.replace(/"/g, '') || '';
             const company = cols[2]?.replace(/"/g, '') || '';
@@ -248,7 +244,7 @@ export const Customers: React.FC = () => {
             const tags = cols[8]?.replace(/"/g, '').split(',').filter(Boolean) || ['Imported'];
 
             newCustomers.push({
-              id: '', // store will auto generate
+              id: '',
               name,
               company,
               email,
@@ -275,7 +271,6 @@ export const Customers: React.FC = () => {
       }
     };
     reader.readAsText(file);
-    // clear input
     e.target.value = '';
   };
 
@@ -318,7 +313,6 @@ export const Customers: React.FC = () => {
     });
   };
 
-  // Status Colors Mapping
   const getStatusBadge = (status: Customer['status']) => {
     switch (status) {
       case 'Active':
@@ -331,17 +325,17 @@ export const Customers: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col gap-6 p-6 pb-20 sm:pb-6 text-left relative">
+    <div className="flex flex-col gap-6 p-6 pb-20 sm:pb-6 text-left relative bg-slate-50">
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 select-none">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-slate-800 dark:text-slate-100">Customer directory</h2>
-          <p className="text-sm text-slate-400 dark:text-slate-500 mt-0.5">Manage details, tags, logs, and billing for leads & clients.</p>
+          <h2 className="text-2xl font-bold tracking-tight text-slate-800">Customer directory</h2>
+          <p className="text-sm text-slate-400 mt-0.5 font-sans">Manage details, tags, logs, and billing for leads & clients.</p>
         </div>
 
         <div className="flex items-center gap-2 w-full sm:w-auto">
           {/* Import CSV */}
-          <label className="flex items-center gap-2 px-3.5 h-10 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-500 hover:text-slate-800 dark:hover:text-slate-100 rounded-xl text-xs font-semibold cursor-pointer shadow-sm active:scale-[0.98] transition-transform duration-100">
+          <label className="flex items-center gap-2 px-3.5 h-10 border border-slate-200 bg-white text-slate-550 hover:text-slate-800 rounded-xl text-xs font-semibold cursor-pointer shadow-sm active:scale-[0.98] transition-transform duration-105">
             <Upload className="h-4 w-4 shrink-0" />
             <span>Import</span>
             <input type="file" accept=".csv" className="hidden" onChange={handleImportCSV} />
@@ -369,56 +363,56 @@ export const Customers: React.FC = () => {
         </div>
       </div>
 
-      {/* ── Summary Stats Bar ── */}
+      {/* Summary Stats Bar */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {[
           {
             label: 'Total Customers',
             value: customers.length,
             icon: <Users className="h-5 w-5" />,
-            bg: 'bg-indigo-50 dark:bg-indigo-950/30',
-            iconColor: 'text-indigo-600 dark:text-indigo-400',
-            border: 'border-indigo-100 dark:border-indigo-900/40'
+            bg: 'bg-indigo-50',
+            iconColor: 'text-indigo-650',
+            border: 'border-indigo-100'
           },
           {
             label: 'Active Clients',
             value: customers.filter(c => c.status === 'Active').length,
             icon: <UserCheck className="h-5 w-5" />,
-            bg: 'bg-emerald-50 dark:bg-emerald-950/30',
-            iconColor: 'text-emerald-600 dark:text-emerald-400',
-            border: 'border-emerald-100 dark:border-emerald-900/40'
+            bg: 'bg-emerald-50',
+            iconColor: 'text-emerald-650',
+            border: 'border-emerald-100'
           },
           {
             label: 'Open Leads',
             value: customers.filter(c => c.status === 'Lead').length,
             icon: <UserPlus2 className="h-5 w-5" />,
-            bg: 'bg-amber-50 dark:bg-amber-950/30',
-            iconColor: 'text-amber-600 dark:text-amber-400',
-            border: 'border-amber-100 dark:border-amber-900/40'
+            bg: 'bg-amber-50',
+            iconColor: 'text-amber-650',
+            border: 'border-amber-100'
           },
           {
             label: 'Churned',
             value: customers.filter(c => c.status === 'Churned').length,
             icon: <UserX className="h-5 w-5" />,
-            bg: 'bg-rose-50 dark:bg-rose-950/30',
-            iconColor: 'text-rose-600 dark:text-rose-400',
-            border: 'border-rose-100 dark:border-rose-900/40'
+            bg: 'bg-rose-50',
+            iconColor: 'text-rose-650',
+            border: 'border-rose-100'
           },
         ].map((stat) => (
-          <div key={stat.label} className={`flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border ${stat.border} shadow-sm`}>
+          <div key={stat.label} className={`flex items-center gap-4 p-4 rounded-2xl bg-white border ${stat.border} shadow-sm`}>
             <div className={`${stat.bg} ${stat.iconColor} h-11 w-11 rounded-xl flex items-center justify-center shrink-0`}>
               {stat.icon}
             </div>
             <div>
-              <p className="text-2xl font-heading font-extrabold text-slate-800 dark:text-slate-100">{stat.value}</p>
-              <p className="text-xs text-slate-400 dark:text-slate-500 font-medium mt-0.5">{stat.label}</p>
+              <p className="text-2xl font-heading font-extrabold text-slate-800">{stat.value}</p>
+              <p className="text-xs text-slate-400 font-medium mt-0.5">{stat.label}</p>
             </div>
           </div>
         ))}
       </div>
 
       {/* Segments saved filter navigation */}
-      <div className="flex border-b border-slate-200 dark:border-slate-800 overflow-x-auto scrollbar-none gap-6 pb-0 select-none">
+      <div className="flex border-b border-slate-200 overflow-x-auto scrollbar-none gap-6 pb-0 select-none">
         {['All', 'Enterprise', 'Mid-Market', 'Leads', 'Churned'].map((seg) => (
           <button
             key={seg}
@@ -428,8 +422,8 @@ export const Customers: React.FC = () => {
             }}
             className={`py-3 px-1 border-b-2 font-semibold text-sm cursor-pointer whitespace-nowrap transition-colors ${
               segmentFilter === seg
-                ? 'border-[hsl(var(--primary))] text-[hsl(var(--primary))]'
-                : 'border-transparent text-slate-400 dark:text-slate-500 hover:text-slate-650'
+                ? 'border-indigo-600 text-indigo-600'
+                : 'border-transparent text-slate-400 hover:text-slate-700'
             }`}
           >
             {seg} Segments
@@ -446,19 +440,19 @@ export const Customers: React.FC = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search name, company, email..."
-            className="w-full h-10 pl-10 pr-4 text-xs bg-white dark:bg-slate-900 border border-[hsl(var(--border))] rounded-xl outline-none focus:border-[hsl(var(--primary))] focus:ring-2 focus:ring-primary/10 transition-all"
+            className="w-full h-10 pl-10 pr-4 text-xs bg-white border border-slate-200 rounded-xl outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/10 transition-all"
           />
         </div>
 
         {/* Filters & Bulk */}
         <div className="flex items-center gap-3 self-end md:self-auto">
           {/* Status Select Filter */}
-          <div className="flex items-center gap-1.5">
-            <span className="text-xs font-semibold text-slate-400">Status:</span>
+          <div className="flex items-center gap-1.5 text-xs">
+            <span className="font-semibold text-slate-400">Status:</span>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="h-9 px-2 text-xs bg-white dark:bg-slate-900 border border-[hsl(var(--border))] rounded-lg outline-none cursor-pointer"
+              className="h-9 px-2 bg-white border border-slate-200 rounded-lg outline-none cursor-pointer text-slate-750"
             >
               <option value="All">All Statuses</option>
               <option value="Active">Active</option>
@@ -467,19 +461,19 @@ export const Customers: React.FC = () => {
             </select>
           </div>
 
-          {/* Bulk Actions Panel (visible when rows are selected) */}
+          {/* Bulk Actions Panel */}
           <AnimatePresence>
             {selectedIds.length > 0 && (
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="flex items-center gap-2 bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/40 p-1.5 rounded-xl"
+                className="flex items-center gap-2 bg-indigo-50 border border-indigo-100 p-1.5 rounded-xl animate-pulse-subtle"
               >
-                <span className="text-[10px] font-bold text-primary px-2">{selectedIds.length} Selected</span>
+                <span className="text-[10px] font-bold text-indigo-700 px-2">{selectedIds.length} Selected</span>
                 <Button
                   variant="ghost"
-                  className="h-7 px-2.5 text-[10px] text-indigo-650 gap-1 rounded-lg border border-indigo-100 hover:bg-indigo-50"
+                  className="h-7 px-2.5 text-[10px] text-indigo-700 gap-1 rounded-lg border border-indigo-100 hover:bg-indigo-50"
                   onClick={() => setBulkTagOpen(true)}
                 >
                   <Tag className="h-3 w-3" />
@@ -500,43 +494,43 @@ export const Customers: React.FC = () => {
       </div>
 
       {/* Customers Data Render Surface */}
-      <div className="border border-[hsl(var(--border))] rounded-2xl bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+      <div className="border border-slate-200 rounded-2xl bg-white overflow-hidden shadow-xs">
         {/* Table View (Desktop & Tablet) */}
         <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs select-none">
             <thead>
-              <tr className="bg-slate-50 dark:bg-slate-950/30 text-slate-400 font-semibold border-b border-slate-100 dark:border-slate-800">
+              <tr className="bg-slate-50 text-slate-500 font-semibold border-b border-slate-100">
                 <th className="p-4 w-12 text-center">
                   <input
-                    type="checkbox"
-                    checked={selectedIds.length === paginated.length && paginated.length > 0}
-                    onChange={handleSelectAll}
-                    className="rounded border-slate-350 accent-primary cursor-pointer"
+                     type="checkbox"
+                     checked={selectedIds.length === paginated.length && paginated.length > 0}
+                     onChange={handleSelectAll}
+                     className="rounded border-slate-300 accent-indigo-650 cursor-pointer"
                   />
                 </th>
-                <th className="p-4 cursor-pointer hover:text-slate-650" onClick={() => handleSort('name')}>
+                <th className="p-4 cursor-pointer hover:text-slate-700" onClick={() => handleSort('name')}>
                   Name {sortField === 'name' && (sortDirection === 'asc' ? '↑' : '↓')}
                 </th>
-                <th className="p-4 cursor-pointer hover:text-slate-650" onClick={() => handleSort('company')}>
+                <th className="p-4 cursor-pointer hover:text-slate-700" onClick={() => handleSort('company')}>
                   Company {sortField === 'company' && (sortDirection === 'asc' ? '↑' : '↓')}
                 </th>
-                <th className="p-4 cursor-pointer hover:text-slate-650" onClick={() => handleSort('email')}>
+                <th className="p-4 cursor-pointer hover:text-slate-700" onClick={() => handleSort('email')}>
                   Email {sortField === 'email' && (sortDirection === 'asc' ? '↑' : '↓')}
                 </th>
                 <th className="p-4">Status</th>
-                <th className="p-4 cursor-pointer hover:text-slate-650 text-right" onClick={() => handleSort('ltv')}>
+                <th className="p-4 cursor-pointer hover:text-slate-700 text-right" onClick={() => handleSort('ltv')}>
                   LTV {sortField === 'ltv' && (sortDirection === 'asc' ? '↑' : '↓')}
                 </th>
-                <th className="p-4 cursor-pointer hover:text-slate-650 text-right" onClick={() => handleSort('lastContact')}>
+                <th className="p-4 cursor-pointer hover:text-slate-700 text-right" onClick={() => handleSort('lastContact')}>
                   Last Contact {sortField === 'lastContact' && (sortDirection === 'asc' ? '↑' : '↓')}
                 </th>
                 <th className="p-4 w-12"></th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-150 dark:divide-slate-850">
+            <tbody className="divide-y divide-slate-100">
               {paginated.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="p-12 text-center text-slate-400 font-medium">
+                  <td colSpan={8} className="p-12 text-center text-slate-400 font-medium font-sans">
                     No customers found matching these filters. Try refining your parameters.
                   </td>
                 </tr>
@@ -545,8 +539,8 @@ export const Customers: React.FC = () => {
                   <tr
                     key={c.id}
                     onClick={() => setDrawerCustomerId(c.id)}
-                    className={`hover:bg-slate-50/50 dark:hover:bg-slate-800/20 cursor-pointer transition-colors duration-100 ${
-                      selectedIds.includes(c.id) ? 'bg-indigo-50/20 dark:bg-indigo-950/5' : ''
+                    className={`hover:bg-slate-50 cursor-pointer transition-colors duration-100 ${
+                      selectedIds.includes(c.id) ? 'bg-indigo-50/20' : ''
                     }`}
                   >
                     <td className="p-4 w-12 text-center" onClick={(e) => e.stopPropagation()}>
@@ -554,24 +548,24 @@ export const Customers: React.FC = () => {
                         type="checkbox"
                         checked={selectedIds.includes(c.id)}
                         onChange={() => handleSelectRow(c.id)}
-                        className="rounded border-slate-355 accent-primary cursor-pointer"
+                        className="rounded border-slate-300 accent-indigo-650 cursor-pointer"
                       />
                     </td>
-                    <td className="p-4 font-bold text-slate-800 dark:text-slate-200">
+                    <td className="p-4 font-bold text-slate-800">
                       <div className="flex items-center gap-3">
                         <Avatar src={c.avatar} name={c.name} size="sm" />
                         <span className="truncate max-w-[140px]">{c.name}</span>
                       </div>
                     </td>
-                    <td className="p-4 text-slate-500 dark:text-slate-400 font-semibold">{c.company}</td>
-                    <td className="p-4 text-slate-400 dark:text-slate-500 font-medium truncate max-w-[160px]">{c.email}</td>
+                    <td className="p-4 text-slate-500 font-semibold">{c.company}</td>
+                    <td className="p-4 text-slate-400 font-medium truncate max-w-[160px]">{c.email}</td>
                     <td className="p-4">{getStatusBadge(c.status)}</td>
-                    <td className="p-4 text-right font-heading font-extrabold text-slate-800 dark:text-slate-250">
+                    <td className="p-4 text-right font-heading font-extrabold text-slate-800">
                       ${c.ltv.toLocaleString()}
                     </td>
                     <td className="p-4 text-right text-slate-400 font-medium">{c.lastContact}</td>
                     <td className="p-4 text-center text-slate-400">
-                      <ChevronRight className="h-4 w-4 opacity-50 group-hover:opacity-100" />
+                      <ChevronRight className="h-4 w-4 opacity-50" />
                     </td>
                   </tr>
                 ))
@@ -581,9 +575,9 @@ export const Customers: React.FC = () => {
         </div>
 
         {/* Card View (Mobile Layout < 768px) */}
-        <div className="md:hidden divide-y divide-slate-100 dark:divide-slate-800 select-none">
+        <div className="md:hidden divide-y divide-slate-100 select-none">
           {paginated.length === 0 ? (
-            <div className="p-8 text-center text-slate-400 font-medium">
+            <div className="p-8 text-center text-slate-400 font-medium font-sans">
               No clients found matching the search request.
             </div>
           ) : (
@@ -591,17 +585,17 @@ export const Customers: React.FC = () => {
               <div
                 key={c.id}
                 onClick={() => setDrawerCustomerId(c.id)}
-                className="p-4 flex items-center justify-between hover:bg-slate-50/50 active:bg-slate-100 dark:hover:bg-slate-850 transition-colors"
+                className="p-4 flex items-center justify-between hover:bg-slate-50 active:bg-slate-100 transition-colors"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <Avatar src={c.avatar} name={c.name} size="md" />
                   <div className="min-w-0 text-left">
-                    <p className="text-sm font-bold text-slate-800 dark:text-slate-100 truncate">{c.name}</p>
-                    <p className="text-xs text-slate-400 dark:text-slate-500 truncate">{c.company}</p>
+                    <p className="text-sm font-bold text-slate-800 truncate">{c.name}</p>
+                    <p className="text-xs text-slate-400 truncate">{c.company}</p>
                   </div>
                 </div>
                 <div className="flex flex-col items-end gap-1 shrink-0">
-                  <span className="font-heading font-extrabold text-xs text-slate-850 dark:text-slate-200">
+                  <span className="font-heading font-extrabold text-xs text-slate-800">
                     ${c.ltv.toLocaleString()}
                   </span>
                   {getStatusBadge(c.status)}
@@ -622,7 +616,7 @@ export const Customers: React.FC = () => {
               setPageSize(Number(e.target.value));
               setCurrentPage(1);
             }}
-            className="h-8 px-1.5 border border-slate-250 dark:border-slate-800 rounded bg-white dark:bg-slate-900 cursor-pointer text-slate-700 dark:text-slate-350"
+            className="h-8 px-1.5 border border-slate-200 rounded bg-white cursor-pointer text-slate-700"
           >
             <option value={10}>10 records</option>
             <option value={25}>25 records</option>
@@ -656,37 +650,33 @@ export const Customers: React.FC = () => {
       <AnimatePresence>
         {drawerCustomerId && activeCustomer && (
           <div className="fixed inset-0 z-50 flex justify-end">
-            {/* Backdrop blur */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setDrawerCustomerId(null)}
-              className="fixed inset-0 bg-slate-950/20 dark:bg-slate-950/50 backdrop-blur-xs"
+              className="fixed inset-0 bg-slate-900/20 backdrop-blur-xs"
             />
 
-            {/* Slide-in Card Panel */}
             <motion.div
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'tween', duration: 0.25, ease: 'easeInOut' }}
-              className="relative z-50 w-full max-w-md h-full bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl overflow-y-auto flex flex-col"
+              className="relative z-50 w-full max-w-md h-full bg-white border-l border-slate-200 shadow-2xl overflow-y-auto flex flex-col"
             >
-              {/* Drawer Close trigger */}
               <button
                 onClick={() => setDrawerCustomerId(null)}
-                className="absolute top-4 right-4 h-8 w-8 rounded-full border border-slate-100 dark:border-slate-800 flex items-center justify-center text-slate-450 hover:bg-slate-50 dark:hover:bg-slate-800 outline-none cursor-pointer"
+                className="absolute top-4 right-4 h-8 w-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-slate-50 outline-none cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
 
-              {/* Header profile info */}
-              <div className="p-6 border-b border-slate-100 dark:border-slate-850 flex flex-col items-center gap-4 text-center mt-6">
+              <div className="p-6 border-b border-slate-100 flex flex-col items-center gap-4 text-center mt-6">
                 <Avatar src={activeCustomer.avatar} name={activeCustomer.name} size="xl" />
                 <div>
-                  <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100">{activeCustomer.name}</h3>
-                  <p className="text-xs font-semibold text-slate-400 dark:text-slate-500 mt-0.5">{activeCustomer.company}</p>
+                  <h3 className="text-xl font-bold text-slate-800">{activeCustomer.name}</h3>
+                  <p className="text-xs font-semibold text-slate-400 mt-0.5 font-sans">{activeCustomer.company}</p>
                 </div>
                 <div className="flex gap-2">
                   {getStatusBadge(activeCustomer.status)}
@@ -694,30 +684,28 @@ export const Customers: React.FC = () => {
                 </div>
               </div>
 
-              {/* Detail fields */}
-              <div className="p-6 border-b border-slate-100 dark:border-slate-850 space-y-4 text-xs">
-                <h4 className="font-bold text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider">Contact details</h4>
+              <div className="p-6 border-b border-slate-100 space-y-4 text-xs">
+                <h4 className="font-bold text-[10px] text-slate-400 uppercase tracking-wider">Contact details</h4>
                 
-                <div className="flex items-center gap-3 text-slate-600 dark:text-slate-300">
-                  <div className="h-7 w-7 rounded-lg border border-slate-100 dark:border-slate-800 flex items-center justify-center shrink-0 bg-slate-50 dark:bg-slate-900">
-                    <X className="h-3.5 w-3.5 rotate-45" /> {/* Mimic mail */}
+                <div className="flex items-center gap-3 text-slate-600">
+                  <div className="h-7 w-7 rounded-lg border border-slate-150 flex items-center justify-center shrink-0 bg-slate-50">
+                    <X className="h-3.5 w-3.5 rotate-45" />
                   </div>
                   <span className="truncate">{activeCustomer.email}</span>
                 </div>
 
-                <div className="flex items-center gap-3 text-slate-600 dark:text-slate-300">
-                  <div className="h-7 w-7 rounded-lg border border-slate-100 dark:border-slate-800 flex items-center justify-center shrink-0 bg-slate-50 dark:bg-slate-900">
+                <div className="flex items-center gap-3 text-slate-600">
+                  <div className="h-7 w-7 rounded-lg border border-slate-150 flex items-center justify-center shrink-0 bg-slate-50">
                     <Briefcase className="h-3.5 w-3.5" />
                   </div>
                   <span>{activeCustomer.phone || 'No phone number logged'}</span>
                 </div>
 
-                {/* Tags block */}
                 <div className="space-y-1.5 pt-2">
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Tags</span>
                   <div className="flex flex-wrap gap-1.5">
                     {activeCustomer.tags.map(t => (
-                      <span key={t} className="px-2 py-0.5 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-500 rounded-md">
+                      <span key={t} className="px-2 py-0.5 bg-slate-100 text-[10px] font-bold text-slate-500 rounded-md">
                         {t}
                       </span>
                     ))}
@@ -725,19 +713,17 @@ export const Customers: React.FC = () => {
                 </div>
               </div>
 
-              {/* Interaction Notes */}
-              <div className="p-6 border-b border-slate-100 dark:border-slate-850 flex-1 flex flex-col overflow-hidden">
-                <h4 className="font-bold text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-3">Notes timeline</h4>
+              <div className="p-6 border-b border-slate-100 flex-1 flex flex-col overflow-hidden">
+                <h4 className="font-bold text-[10px] text-slate-400 uppercase tracking-wider mb-3">Notes timeline</h4>
                 
-                {/* Notes list */}
                 <div className="flex-1 overflow-y-auto space-y-4 mb-4 pr-1 text-xs">
                   {activeCustomer.notes.length === 0 ? (
-                    <div className="text-center py-6 text-slate-450">
+                    <div className="text-center py-6 text-slate-400 font-sans">
                       No logs recorded for this client.
                     </div>
                   ) : (
                     activeCustomer.notes.map((note) => (
-                      <div key={note.id} className="p-3 bg-slate-50/50 dark:bg-slate-950/20 border border-slate-100 dark:border-slate-800/60 rounded-xl space-y-1">
+                      <div key={note.id} className="p-3 bg-slate-50/50 border border-slate-100 rounded-xl space-y-1">
                         <div className="flex justify-between items-center text-[10px] font-bold text-slate-400">
                           <span className="flex items-center gap-1">
                             <MessageSquare className="h-3 w-3" />
@@ -745,7 +731,7 @@ export const Customers: React.FC = () => {
                           </span>
                           <span>{note.date}</span>
                         </div>
-                        <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-left">
+                        <p className="text-slate-600 leading-relaxed text-left">
                           {note.content}
                         </p>
                       </div>
@@ -753,13 +739,12 @@ export const Customers: React.FC = () => {
                   )}
                 </div>
 
-                {/* Write a note form */}
                 <form onSubmit={handleAddNote} className="flex gap-2">
                   <input
                     value={newNoteText}
                     onChange={(e) => setNewNoteText(e.target.value)}
                     placeholder="Log a client interaction..."
-                    className="flex-1 h-9 px-3 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg outline-none focus:border-primary"
+                    className="flex-1 h-9 px-3 text-xs bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-indigo-500 text-slate-900 placeholder:text-slate-400"
                   />
                   <Button type="submit" size="sm" className="h-9 px-3 rounded-lg shrink-0">
                     Add Note
@@ -767,10 +752,9 @@ export const Customers: React.FC = () => {
                 </form>
               </div>
 
-              {/* Order history summary */}
-              <div className="p-6 bg-slate-50 dark:bg-slate-950/30">
-                <h4 className="font-bold text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-2">Order associations</h4>
-                <div className="space-y-1.5 text-xs text-slate-600 dark:text-slate-400">
+              <div className="p-6 bg-slate-50/70">
+                <h4 className="font-bold text-[10px] text-slate-400 uppercase tracking-wider mb-2">Order associations</h4>
+                <div className="space-y-1.5 text-xs text-slate-600">
                   {activeCustomer.orderIds.length === 0 ? (
                     <span>No order invoices connected to this profile.</span>
                   ) : (
@@ -779,10 +763,10 @@ export const Customers: React.FC = () => {
                         const orderObj = orders.find(o => o.id === oId);
                         if (!orderObj) return null;
                         return (
-                          <div key={oId} className="flex justify-between items-center py-1 border-b border-slate-150 dark:border-slate-850">
-                            <span className="font-bold">{oId}</span>
+                          <div key={oId} className="flex justify-between items-center py-1 border-b border-slate-100">
+                            <span className="font-bold text-slate-700">{oId}</span>
                             <span>{orderObj.date}</span>
-                            <span className="font-extrabold font-heading text-slate-800 dark:text-slate-200">${orderObj.amount.toLocaleString()}</span>
+                            <span className="font-extrabold font-heading text-slate-800">${orderObj.amount.toLocaleString()}</span>
                           </div>
                         );
                       })}
@@ -878,7 +862,7 @@ export const Customers: React.FC = () => {
               <select
                 value={addForm.status}
                 onChange={(e) => setAddForm(prev => ({ ...prev, status: e.target.value as Customer['status'] }))}
-                className="h-10 px-3 bg-white dark:bg-slate-900 border border-[hsl(var(--border))] rounded-xl outline-none"
+                className="h-10 px-3 bg-white border border-slate-200 rounded-xl outline-none text-slate-900 cursor-pointer"
               >
                 <option value="Lead">Lead</option>
                 <option value="Active">Active</option>
@@ -908,3 +892,5 @@ export const Customers: React.FC = () => {
     </div>
   );
 };
+
+export default Customers;

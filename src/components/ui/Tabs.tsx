@@ -28,7 +28,7 @@ export const Tabs: React.FC<TabsProps> = ({ tabs, activeTab, onChange, className
                 'flex items-center gap-2 py-4 px-1 border-b-2 font-medium text-sm transition-all duration-150 whitespace-nowrap cursor-pointer',
                 isActive
                   ? 'border-[hsl(var(--primary))] text-[hsl(var(--primary))]'
-                  : 'border-transparent text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300'
+                  : 'border-transparent text-slate-400 hover:text-slate-700'
               )}
             >
               {tab.icon && <span className={isActive ? 'text-[hsl(var(--primary))]' : ''}>{tab.icon}</span>}

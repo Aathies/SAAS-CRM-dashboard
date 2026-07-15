@@ -30,7 +30,6 @@ export const SecurityForm: React.FC = () => {
 
   const onSubmit = async (data: SecurityInput) => {
     setLoading(true);
-    // Simulate server password update
     await new Promise((resolve) => setTimeout(resolve, 1500));
     toast.success('Security settings updated', {
       description: 'Your password has been changed successfully.'
@@ -53,7 +52,7 @@ export const SecurityForm: React.FC = () => {
           <button
             type="button"
             onClick={() => setShowCurrent(!showCurrent)}
-            className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 outline-none cursor-pointer"
+            className="p-1 text-slate-400 hover:text-slate-650 outline-none cursor-pointer"
           >
             {showCurrent ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
@@ -72,7 +71,7 @@ export const SecurityForm: React.FC = () => {
           <button
             type="button"
             onClick={() => setShowNew(!showNew)}
-            className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 outline-none cursor-pointer"
+            className="p-1 text-slate-400 hover:text-slate-650 outline-none cursor-pointer"
           >
             {showNew ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
@@ -91,7 +90,7 @@ export const SecurityForm: React.FC = () => {
           <button
             type="button"
             onClick={() => setShowConfirm(!showConfirm)}
-            className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 outline-none cursor-pointer"
+            className="p-1 text-slate-400 hover:text-slate-650 outline-none cursor-pointer"
           >
             {showConfirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>

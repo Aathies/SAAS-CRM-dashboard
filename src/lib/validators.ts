@@ -32,7 +32,7 @@ export const customerSchema = z.object({
   company: z.string().min(1, 'Company name is required'),
   email: z.string().min(1, 'Email is required').email('Invalid email address'),
   phone: z.string().optional().or(z.literal('')),
-  status: z.enum(['Active', 'Lead', 'Churned']),
+  status: z.enum(['Active', 'Lead', 'Churned', 'VIP', 'Trial', 'Pending', 'At Risk']),
   ltv: z.number().nonnegative('LTV must be a positive number'),
   tags: z.array(z.string()).min(1, 'At least one tag is required')
 });

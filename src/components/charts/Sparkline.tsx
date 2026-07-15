@@ -33,8 +33,8 @@ export const Sparkline: React.FC<SparklineProps> = ({
   const pathD = `M ${points.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' L ')}`;
 
   const strokeColor = isPositive
-    ? 'stroke-emerald-500 dark:stroke-emerald-400'
-    : 'stroke-rose-500 dark:stroke-rose-400';
+    ? 'stroke-emerald-500'
+    : 'stroke-rose-500';
 
   return (
     <div className={cn('flex items-center justify-center shrink-0', className)}>

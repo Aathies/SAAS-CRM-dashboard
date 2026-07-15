@@ -20,7 +20,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           {
             // Variants
             'bg-[hsl(var(--primary))] text-white hover:bg-[hsl(var(--primary))/0.9] active:scale-[0.98] shadow-sm shadow-indigo-500/20': variant === 'primary',
-            'bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))] hover:bg-slate-200 dark:hover:bg-slate-800 active:scale-[0.98]': variant === 'secondary',
+            'bg-slate-100 text-slate-700 hover:bg-slate-200 active:scale-[0.98]': variant === 'secondary',
             'border border-[hsl(var(--border))] bg-transparent text-[hsl(var(--foreground))] hover:bg-[hsl(var(--muted))] active:scale-[0.98]': variant === 'outline',
             'text-[hsl(var(--foreground))] hover:bg-[hsl(var(--muted))] active:scale-[0.98]': variant === 'ghost',
             'bg-[hsl(var(--destructive))] text-white hover:bg-[hsl(var(--destructive))/0.9] active:scale-[0.98]': variant === 'destructive',

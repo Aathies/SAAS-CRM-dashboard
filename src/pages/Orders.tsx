@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Search, ChevronDown, ChevronUp, Trash2, Calendar, ClipboardList, LayoutGrid, Printer, RefreshCcw, HelpCircle, Sparkles, DollarSign, Package, Clock3, CheckCircle2 } from 'lucide-react';
+import { Search, ChevronDown, ChevronUp, Trash2, Printer, Sparkles, DollarSign, Package, Clock3, CheckCircle2, ClipboardList, LayoutGrid } from 'lucide-react';
 import { DndContext, useDraggable, useDroppable } from '@dnd-kit/core';
 import type { DragEndEvent } from '@dnd-kit/core';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -39,17 +39,17 @@ const KanbanCard: React.FC<KanbanCardProps> = ({ order, onGenerateInvoice }) => 
       style={style}
       {...listeners}
       {...attributes}
-      className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-xl shadow-xs hover:shadow-md cursor-grab active:cursor-grabbing transition-all select-none group text-left space-y-3"
+      className="bg-white border border-slate-200 p-4 rounded-xl shadow-xs hover:shadow-md cursor-grab active:cursor-grabbing transition-all select-none group text-left space-y-3"
     >
       <div className="flex justify-between items-center">
-        <span className="font-bold text-slate-800 dark:text-slate-200 text-xs">{order.id}</span>
+        <span className="font-bold text-slate-800 text-xs">{order.id}</span>
         <span className="font-heading font-extrabold text-xs text-primary">${order.amount.toLocaleString()}</span>
       </div>
       <div>
-        <p className="font-semibold text-slate-700 dark:text-slate-300 text-xs truncate">{order.customerName}</p>
-        <span className="text-[10px] text-slate-400 dark:text-slate-500 font-medium block mt-0.5">{order.date}</span>
+        <p className="font-semibold text-slate-700 text-xs truncate">{order.customerName}</p>
+        <span className="text-[10px] text-slate-400 font-medium block mt-0.5">{order.date}</span>
       </div>
-      <div className="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex justify-between items-center" onClick={(e) => e.stopPropagation()}>
+      <div className="pt-2 border-t border-slate-100 flex justify-between items-center" onClick={(e) => e.stopPropagation()}>
         <Button
           variant="outline"
           size="sm"
@@ -80,11 +80,11 @@ const KanbanColumn: React.FC<KanbanColumnProps> = ({ id, title, orders, onGenera
 
   const getStatusColor = (status: OrderStatus) => {
     switch (status) {
-      case 'Pending': return 'border-amber-400 dark:border-amber-500/50 bg-amber-50/5 dark:bg-amber-950/5';
-      case 'Processing': return 'border-sky-400 dark:border-sky-500/50 bg-sky-50/5 dark:bg-sky-950/5';
-      case 'Shipped': return 'border-purple-400 dark:border-purple-500/50 bg-purple-50/5 dark:bg-purple-950/5';
-      case 'Delivered': return 'border-emerald-400 dark:border-emerald-500/50 bg-emerald-50/5 dark:bg-emerald-950/5';
-      case 'Cancelled': return 'border-rose-400 dark:border-rose-500/50 bg-rose-50/5 dark:bg-rose-950/5';
+      case 'Pending': return 'border-amber-400 bg-amber-50/5';
+      case 'Processing': return 'border-sky-400 bg-sky-50/5';
+      case 'Shipped': return 'border-purple-400 bg-purple-50/5';
+      case 'Delivered': return 'border-emerald-400 bg-emerald-50/5';
+      case 'Cancelled': return 'border-rose-400 bg-rose-50/5';
     }
   };
 
@@ -92,11 +92,11 @@ const KanbanColumn: React.FC<KanbanColumnProps> = ({ id, title, orders, onGenera
     <div
       ref={setNodeRef}
       className={`flex flex-col gap-3 p-4 rounded-2xl border min-h-[500px] w-full transition-colors duration-150 ${
-        isOver ? 'bg-indigo-50/20 dark:bg-indigo-950/10 border-indigo-200' : 'bg-slate-50/50 dark:bg-slate-900/10 border-slate-200 dark:border-slate-800'
+        isOver ? 'bg-indigo-50/20 border-indigo-200' : 'bg-slate-50/50 border-slate-200'
       }`}
     >
       <div className="flex items-center justify-between pb-1 select-none">
-        <span className="font-heading font-bold text-xs tracking-tight text-slate-800 dark:text-slate-100 flex items-center gap-2">
+        <span className="font-heading font-bold text-xs tracking-tight text-slate-800 flex items-center gap-2">
           <span className={`h-2.5 w-2.5 rounded-full border ${getStatusColor(id)}`} />
           {title}
         </span>
@@ -105,9 +105,9 @@ const KanbanColumn: React.FC<KanbanColumnProps> = ({ id, title, orders, onGenera
         </Badge>
       </div>
 
-      <div className="flex flex-col gap-2.5 overflow-y-auto max-h-[550px] pr-1">
+      <div className="flex flex-col gap-2.5 overflow-y-auto max-h-[550px] pr-1 font-sans">
         {orders.length === 0 ? (
-          <div className="py-8 text-center text-[10px] text-slate-400 dark:text-slate-500 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-xl select-none">
+          <div className="py-8 text-center text-[10px] text-slate-400 border-2 border-dashed border-slate-200 rounded-xl select-none">
             Drop cards here
           </div>
         ) : (
@@ -142,7 +142,7 @@ export const Orders: React.FC = () => {
   const [invoiceOrder, setInvoiceOrder] = useState<Order | null>(null);
   const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
 
-  // Deep link checks (e.g. searching specific order)
+  // Deep link checks
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const id = params.get('id');
@@ -184,7 +184,6 @@ export const Orders: React.FC = () => {
     );
   };
 
-  // Status Change optimistic toggle
   const handleStatusChange = (id: string, nextStatus: OrderStatus) => {
     updateOrderStatus(id, nextStatus);
     toast.success(`Order ${id} status updated`, {
@@ -192,7 +191,6 @@ export const Orders: React.FC = () => {
     });
   };
 
-  // Delete Order with 5-second undo toast
   const handleDeleteOrder = (id: string) => {
     deleteOrder(id);
     setDeleteConfirmId(null);
@@ -210,7 +208,6 @@ export const Orders: React.FC = () => {
     });
   };
 
-  // Drag and drop event handle
   const handleDragEnd = (event: DragEndEvent) => {
     const { active, over } = event;
     if (!over) return;
@@ -224,31 +221,21 @@ export const Orders: React.FC = () => {
     }
   };
 
-  const getStatusColor = (status: OrderStatus) => {
-    switch (status) {
-      case 'Pending': return 'warning';
-      case 'Processing': return 'info';
-      case 'Shipped': return 'primary';
-      case 'Delivered': return 'success';
-      case 'Cancelled': return 'danger';
-    }
-  };
-
   const handlePrintInvoice = () => {
     window.print();
   };
 
   return (
-    <div className="flex flex-col gap-6 p-6 pb-20 sm:pb-6 text-left relative">
+    <div className="flex flex-col gap-6 p-6 pb-20 sm:pb-6 text-left relative bg-slate-50">
       {/* Top Header Controls */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 select-none">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-slate-800 dark:text-slate-100">Orders pipeline</h2>
-          <p className="text-sm text-slate-400 dark:text-slate-500 mt-0.5">Control billing operations, processing statuses, and printable invoices.</p>
+          <h2 className="text-2xl font-bold tracking-tight text-slate-800 font-heading">Orders pipeline</h2>
+          <p className="text-sm text-slate-400 mt-0.5 font-sans">Control billing operations, processing statuses, and printable invoices.</p>
         </div>
 
         {/* View Switch Toggle */}
-        <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-850 p-1 rounded-xl">
+        <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
           <Button
             variant={viewMode === 'table' ? 'primary' : 'ghost'}
             className="h-8 px-3 rounded-lg text-xs gap-1 cursor-pointer"
@@ -268,55 +255,55 @@ export const Orders: React.FC = () => {
         </div>
       </div>
 
-      {/* ── Summary Stats Bar ── */}
+      {/* Summary Stats Bar */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {[
           {
             label: 'Total Orders',
             value: orders.length,
             icon: <Package className="h-5 w-5" />,
-            bg: 'bg-indigo-50 dark:bg-indigo-950/30',
-            iconColor: 'text-indigo-600 dark:text-indigo-400',
-            border: 'border-indigo-100 dark:border-indigo-900/40'
+            bg: 'bg-indigo-50',
+            iconColor: 'text-indigo-650',
+            border: 'border-indigo-100'
           },
           {
             label: 'Pending',
             value: orders.filter(o => o.status === 'Pending' || o.status === 'Processing').length,
             icon: <Clock3 className="h-5 w-5" />,
-            bg: 'bg-amber-50 dark:bg-amber-950/30',
-            iconColor: 'text-amber-600 dark:text-amber-400',
-            border: 'border-amber-100 dark:border-amber-900/40'
+            bg: 'bg-amber-50',
+            iconColor: 'text-amber-650',
+            border: 'border-amber-100'
           },
           {
             label: 'Delivered',
             value: orders.filter(o => o.status === 'Delivered').length,
             icon: <CheckCircle2 className="h-5 w-5" />,
-            bg: 'bg-emerald-50 dark:bg-emerald-950/30',
-            iconColor: 'text-emerald-600 dark:text-emerald-400',
-            border: 'border-emerald-100 dark:border-emerald-900/40'
+            bg: 'bg-emerald-50',
+            iconColor: 'text-emerald-650',
+            border: 'border-emerald-100'
           },
           {
             label: 'Total Revenue',
             value: '$' + orders.filter(o => o.status !== 'Cancelled').reduce((sum, o) => sum + o.amount, 0).toLocaleString(),
             icon: <DollarSign className="h-5 w-5" />,
-            bg: 'bg-violet-50 dark:bg-violet-950/30',
-            iconColor: 'text-violet-600 dark:text-violet-400',
-            border: 'border-violet-100 dark:border-violet-900/40'
+            bg: 'bg-violet-50',
+            iconColor: 'text-violet-650',
+            border: 'border-violet-100'
           },
         ].map((stat) => (
-          <div key={stat.label} className={`flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border ${stat.border} shadow-sm`}>
+          <div key={stat.label} className={`flex items-center gap-4 p-4 rounded-2xl bg-white border ${stat.border} shadow-sm`}>
             <div className={`${stat.bg} ${stat.iconColor} h-11 w-11 rounded-xl flex items-center justify-center shrink-0`}>
               {stat.icon}
             </div>
             <div>
-              <p className="text-2xl font-heading font-extrabold text-slate-800 dark:text-slate-100">{stat.value}</p>
-              <p className="text-xs text-slate-400 dark:text-slate-500 font-medium mt-0.5">{stat.label}</p>
+              <p className="text-2xl font-heading font-extrabold text-slate-800">{stat.value}</p>
+              <p className="text-xs text-slate-400 font-medium mt-0.5">{stat.label}</p>
             </div>
           </div>
         ))}
       </div>
 
-      {/* Filters (only show when not in Kanban, or show compact search) */}
+      {/* Filters */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         {/* Search */}
         <div className="relative flex-grow max-w-xs">
@@ -325,7 +312,7 @@ export const Orders: React.FC = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search order ID, customer..."
-            className="w-full h-10 pl-10 pr-4 text-xs bg-white dark:bg-slate-900 border border-[hsl(var(--border))] rounded-xl outline-none focus:border-primary"
+            className="w-full h-10 pl-10 pr-4 text-xs bg-white border border-slate-200 rounded-xl outline-none focus:border-indigo-500"
           />
         </div>
 
@@ -337,7 +324,7 @@ export const Orders: React.FC = () => {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="h-9 px-2 text-xs bg-white dark:bg-slate-900 border border-[hsl(var(--border))] rounded-lg outline-none cursor-pointer"
+              className="h-9 px-2 text-xs bg-white border border-slate-200 rounded-lg outline-none cursor-pointer text-slate-700"
             >
               <option value="All">All statuses</option>
               <option value="Pending">Pending</option>
@@ -349,20 +336,20 @@ export const Orders: React.FC = () => {
           </div>
 
           {/* Date range filters */}
-          <div className="flex items-center gap-1.5 text-xs">
+          <div className="flex items-center gap-1.5 text-xs text-slate-700">
             <span className="font-semibold text-slate-400">From:</span>
             <input
               type="date"
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
-              className="h-9 px-2 bg-white dark:bg-slate-900 border border-[hsl(var(--border))] rounded-lg outline-none text-[11px]"
+              className="h-9 px-2 bg-white border border-slate-200 rounded-lg outline-none text-[11px]"
             />
             <span className="font-semibold text-slate-400">To:</span>
             <input
               type="date"
               value={endDate}
               onChange={(e) => setEndDate(e.target.value)}
-              className="h-9 px-2 bg-white dark:bg-slate-900 border border-[hsl(var(--border))] rounded-lg outline-none text-[11px]"
+              className="h-9 px-2 bg-white border border-slate-200 rounded-lg outline-none text-[11px]"
             />
           </div>
         </div>
@@ -370,12 +357,12 @@ export const Orders: React.FC = () => {
 
       {/* Main Content Area */}
       {viewMode === 'table' ? (
-        /* List View (Table Layout) */
-        <div className="border border-[hsl(var(--border))] rounded-2xl bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+        /* List View */
+        <div className="border border-slate-200 rounded-2xl bg-white overflow-hidden shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs select-none">
               <thead>
-                <tr className="bg-slate-50 dark:bg-slate-950/30 text-slate-400 font-semibold border-b border-slate-100 dark:border-slate-800">
+                <tr className="bg-slate-50 text-slate-500 font-semibold border-b border-slate-100">
                   <th className="p-4 w-10"></th>
                   <th className="p-4">Order ID</th>
                   <th className="p-4">Customer</th>
@@ -385,10 +372,10 @@ export const Orders: React.FC = () => {
                   <th className="p-4 w-32 text-center">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-150 dark:divide-slate-850">
+              <tbody className="divide-y divide-slate-100">
                 {filteredOrders.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="p-12 text-center text-slate-450 font-medium">
+                    <td colSpan={7} className="p-12 text-center text-slate-400 font-medium font-sans">
                       No matching order records found.
                     </td>
                   </tr>
@@ -398,7 +385,7 @@ export const Orders: React.FC = () => {
                     return (
                       <React.Fragment key={o.id}>
                         {/* Main row */}
-                        <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors">
+                        <tr className="hover:bg-slate-50 transition-colors">
                           <td className="p-4 text-center">
                             <button
                               onClick={() => handleToggleExpand(o.id)}
@@ -407,22 +394,22 @@ export const Orders: React.FC = () => {
                               {isExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                             </button>
                           </td>
-                          <td className="p-4 font-bold text-slate-800 dark:text-slate-200">{o.id}</td>
-                          <td className="p-4">
-                            <div className="text-slate-700 dark:text-slate-300 font-bold">{o.customerName}</div>
-                            <div className="text-[10px] text-slate-400 dark:text-slate-500 font-medium">{o.customerEmail}</div>
+                          <td className="p-4 font-bold text-slate-800">{o.id}</td>
+                          <td className="p-4 text-left">
+                            <div className="text-slate-700 font-bold">{o.customerName}</div>
+                            <div className="text-[10px] text-slate-400 font-medium">{o.customerEmail}</div>
                           </td>
-                          <td className="p-4 text-slate-450">{o.date}</td>
+                          <td className="p-4 text-slate-400">{o.date}</td>
                           <td className="p-4" onClick={(e) => e.stopPropagation()}>
                             <select
                               value={o.status}
                               onChange={(e) => handleStatusChange(o.id, e.target.value as OrderStatus)}
                               className={`h-7 px-2 font-bold text-[10px] rounded-lg border cursor-pointer outline-none ${
-                                o.status === 'Delivered' ? 'bg-emerald-50 border-emerald-200 text-emerald-700 dark:bg-emerald-950/20' :
-                                o.status === 'Cancelled' ? 'bg-rose-50 border-rose-200 text-rose-700 dark:bg-rose-950/20' :
-                                o.status === 'Shipped' ? 'bg-indigo-50 border-indigo-200 text-indigo-700 dark:bg-indigo-950/20' :
-                                o.status === 'Processing' ? 'bg-sky-50 border-sky-200 text-sky-700 dark:bg-sky-950/20' :
-                                'bg-amber-50 border-amber-200 text-amber-700 dark:bg-amber-950/20'
+                                o.status === 'Delivered' ? 'bg-emerald-50 border-emerald-200 text-emerald-700' :
+                                o.status === 'Cancelled' ? 'bg-rose-50 border-rose-200 text-rose-700' :
+                                o.status === 'Shipped' ? 'bg-indigo-50 border-indigo-200 text-indigo-700' :
+                                o.status === 'Processing' ? 'bg-sky-50 border-sky-200 text-sky-700' :
+                                'bg-amber-50 border-amber-200 text-amber-700'
                               }`}
                             >
                               <option value="Pending">Pending</option>
@@ -432,7 +419,7 @@ export const Orders: React.FC = () => {
                               <option value="Cancelled">Cancelled</option>
                             </select>
                           </td>
-                          <td className="p-4 text-right font-heading font-extrabold text-slate-850 dark:text-slate-200">
+                          <td className="p-4 text-right font-heading font-extrabold text-slate-800">
                             ${o.amount.toLocaleString()}
                           </td>
                           <td className="p-4 flex items-center justify-center gap-2">
@@ -457,13 +444,13 @@ export const Orders: React.FC = () => {
 
                         {/* Expandable Stepper timeline */}
                         {isExpanded && (
-                          <tr className="bg-slate-50/50 dark:bg-slate-950/10">
-                            <td colSpan={7} className="p-5 border-y border-slate-100 dark:border-slate-800/60">
+                          <tr className="bg-slate-50/50">
+                            <td colSpan={7} className="p-5 border-y border-slate-100">
                               <div className="flex flex-col gap-3 max-w-xl mx-auto">
                                 <h5 className="font-bold text-[10px] uppercase text-slate-400 tracking-wider">Order Journey Timeline</h5>
                                 <div className="flex items-center justify-between relative mt-2 pb-2">
                                   {/* Line guide */}
-                                  <div className="absolute left-3 right-3 top-4 h-0.5 bg-slate-200 dark:bg-slate-800 -z-10" />
+                                  <div className="absolute left-3 right-3 top-4 h-0.5 bg-slate-200 -z-10" />
 
                                   {/* Steps */}
                                   {['Pending', 'Processing', 'Shipped', 'Delivered'].map((step, index) => {
@@ -475,11 +462,11 @@ export const Orders: React.FC = () => {
                                         <div className={`h-8 w-8 rounded-full border-2 flex items-center justify-center font-bold text-xs shadow-sm transition-colors ${
                                           hasPassed
                                             ? 'bg-primary border-primary text-white'
-                                            : 'bg-white dark:bg-slate-900 border-slate-250 dark:border-slate-800 text-slate-400'
+                                            : 'bg-white border-slate-200 text-slate-400'
                                         }`}>
                                           {index + 1}
                                         </div>
-                                        <span className={`text-[10px] font-bold ${hasPassed ? 'text-slate-800 dark:text-slate-250' : 'text-slate-400'}`}>
+                                        <span className={`text-[10px] font-bold ${hasPassed ? 'text-slate-800' : 'text-slate-400'}`}>
                                           {step}
                                         </span>
                                         {dateStr && (
@@ -490,7 +477,7 @@ export const Orders: React.FC = () => {
                                   })}
                                 </div>
                                 {o.status === 'Cancelled' && (
-                                  <div className="p-3 bg-red-50/30 border border-red-100 dark:bg-red-950/10 dark:border-red-900/30 rounded-xl text-[10px] text-red-500 font-semibold text-center">
+                                  <div className="p-3 bg-red-50 border border-red-150 rounded-xl text-[10px] text-red-500 font-semibold text-center">
                                     This order was cancelled on {o.history.find(h => h.status === 'Cancelled')?.timestamp.split('T')[0] || ''}.
                                   </div>
                                 )}
@@ -536,7 +523,7 @@ export const Orders: React.FC = () => {
       >
         {invoiceOrder && (
           <div className="space-y-6 mt-4">
-            {/* Action Bar (hidden in Print style) */}
+            {/* Action Bar */}
             <div className="no-print flex justify-end gap-3 pt-2">
               <Button variant="outline" className="gap-1.5" onClick={handlePrintInvoice}>
                 <Printer className="h-4 w-4" />
@@ -545,7 +532,7 @@ export const Orders: React.FC = () => {
             </div>
 
             {/* Printable Area */}
-            <div className="print-layout p-6 border border-slate-200 rounded-2xl dark:border-slate-800 bg-white text-slate-900 select-none text-left leading-normal text-xs space-y-6">
+            <div className="print-layout p-6 border border-slate-200 bg-white text-slate-900 select-none text-left leading-normal text-xs space-y-6">
               {/* Header */}
               <div className="flex justify-between items-start">
                 <div className="space-y-1">
@@ -558,8 +545,8 @@ export const Orders: React.FC = () => {
                   <p className="text-[10px] text-slate-400">120 Stripe Way, San Francisco, CA</p>
                 </div>
                 <div className="text-right space-y-1">
-                  <h3 className="font-bold text-sm text-slate-805">INVOICE</h3>
-                  <p className="font-bold text-indigo-650">{invoiceOrder.id}</p>
+                  <h3 className="font-bold text-sm text-slate-800">INVOICE</h3>
+                  <p className="font-bold text-indigo-600">{invoiceOrder.id}</p>
                 </div>
               </div>
 
@@ -591,10 +578,10 @@ export const Orders: React.FC = () => {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  <tr className="text-slate-800">
+                  <tr className="text-slate-800 text-left">
                     <td className="py-3">
-                      <p className="font-bold">Subscription Access Fee</p>
-                      <span className="text-[10px] text-slate-400">PulseCRM Enterprise seat license renewal</span>
+                      <p className="font-bold text-left">Subscription Access Fee</p>
+                      <span className="text-[10px] text-slate-400 block text-left">PulseCRM Enterprise seat license renewal</span>
                     </td>
                     <td className="py-3 text-right">1</td>
                     <td className="py-3 text-right">${invoiceOrder.amount.toLocaleString()}</td>
@@ -650,3 +637,5 @@ export const Orders: React.FC = () => {
     </div>
   );
 };
+
+export default Orders;

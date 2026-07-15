@@ -8,64 +8,37 @@
 }
 
 /* ====================================================
-   COLOR TOKENS — Light Mode
+   COLOR TOKENS — Premium Light Theme (permanent)
    ==================================================== */
 :root {
-  --background: 220 33% 97%;
-  --foreground: 222.2 84% 4.9%;
-  --card: 0 0% 100%;
-  --card-foreground: 222.2 84% 4.9%;
+  --background: 210 20% 98%;      /* #F8FAFC */
+  --foreground: 222 47% 11%;      /* #111827 */
+  --card: 0 0% 100%;              /* #FFFFFF */
+  --card-foreground: 222 47% 11%;
   --popover: 0 0% 100%;
-  --popover-foreground: 222.2 84% 4.9%;
-  --primary: 243.4 75.4% 58.6%; /* Indigo-600 */
+  --popover-foreground: 222 47% 11%;
+  --primary: 243.4 75.4% 58.6%;  /* Indigo-600 */
   --primary-foreground: 210 40% 98%;
   --secondary: 210 40% 96.1%;
   --secondary-foreground: 222.2 47.4% 11.2%;
   --muted: 210 40% 96.1%;
-  --muted-foreground: 215.4 16.3% 42%;
-  --accent: 262.1 95.5% 62.2%; /* Violet-500 */
+  --muted-foreground: 215 16% 47%; /* slate-500 */
+  --accent: 262.1 95.5% 62.2%;   /* Violet-500 */
   --accent-foreground: 210 40% 98%;
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 210 40% 98%;
-  --border: 214.3 31.8% 88%;
-  --input: 214.3 31.8% 88%;
+  --border: 214.3 31.8% 91%;     /* slate-200 */
+  --input: 214.3 31.8% 91%;
   --ring: 243.4 75.4% 58.6%;
-  --radius: 1rem;
-}
-
-/* ====================================================
-   COLOR TOKENS — Dark Mode
-   ==================================================== */
-.dark {
-  --background: 220 37% 6%; /* Slate #0B0E14 */
-  --foreground: 210 40% 96%;
-  --card: 222.2 35% 9%;
-  --card-foreground: 210 40% 96%;
-  --popover: 222.2 35% 9%;
-  --popover-foreground: 210 40% 96%;
-  --primary: 243.4 75.4% 62%;
-  --primary-foreground: 210 40% 98%;
-  --secondary: 217.2 32.6% 14%;
-  --secondary-foreground: 210 40% 96%;
-  --muted: 217.2 32.6% 14%;
-  --muted-foreground: 215 20.2% 70%;
-  --accent: 262.1 95.5% 66%;
-  --accent-foreground: 210 40% 98%;
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 210 40% 98%;
-  --border: 217.2 32.6% 20%;
-  --input: 217.2 32.6% 20%;
-  --ring: 243.4 75.4% 62%;
+  --radius: 0.75rem;
 }
 
 /* ====================================================
    BASE — Global resets and defaults
    ==================================================== */
 html {
-  /* Ensure the entire viewport picks up background/foreground on theme change */
   background-color: hsl(var(--background));
   color: hsl(var(--foreground));
-  /* Slightly bumped base font size for better readability */
   font-size: 16px;
 }
 
@@ -74,12 +47,9 @@ body {
   background-color: hsl(var(--background));
   color: hsl(var(--foreground));
   overflow-x: hidden;
-  transition: background-color 0.25s ease, color 0.25s ease;
-  /* Improve text rendering */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-feature-settings: "cv11", "ss01";
-  /* Slightly generous line-height for readability */
   line-height: 1.6;
 }
 
@@ -98,25 +68,24 @@ p, span, label, td, th, li {
 /* ====================================================
    TYPOGRAPHY SCALE BUMPS
    ==================================================== */
-/* Tailwind's text-xs (12px) → bump to 13px for readability */
 .text-xs { font-size: 0.8125rem !important; line-height: 1.5 !important; }
-/* text-sm (14px) → bump to 14.5px */
 .text-sm { font-size: 0.9375rem !important; line-height: 1.55 !important; }
 
 /* ====================================================
-   CARD — Themed styles
+   CARD — Light card style
    ==================================================== */
 .card-style {
-  background-color: hsl(var(--card));
+  background-color: #ffffff;
   color: hsl(var(--card-foreground));
   border: 1px solid hsl(var(--border));
   border-radius: var(--radius);
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03);
-  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.06), 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .card-style:hover {
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.04);
+  border-color: hsl(214.3 31.8% 84%);
 }
 
 /* ====================================================
@@ -129,21 +98,14 @@ p, span, label, td, th, li {
 }
 
 @utility glass-panel {
-  background-color: rgba(255, 255, 255, 0.7);
+  background-color: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(229, 231, 235, 0.5);
-}
-
-.dark .glass-panel {
-  background-color: rgba(11, 14, 20, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(30, 41, 59, 0.5);
+  border: 1px solid rgba(226, 232, 240, 0.7);
 }
 
 /* ====================================================
-   SCROLLBARS — subtle and themed
+   SCROLLBARS — subtle light theme
    ==================================================== */
 ::-webkit-scrollbar {
   width: 6px;
@@ -155,12 +117,12 @@ p, span, label, td, th, li {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: hsl(var(--border));
+  background: #CBD5E1;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--muted-foreground) / 0.4);
+  background: #94A3B8;
 }
 
 /* ====================================================

@@ -23,7 +23,7 @@ export const RevenueAreaChart: React.FC = () => {
 
   if (chartData.length === 0) {
     return (
-      <div className="h-72 w-full flex items-center justify-center text-slate-400 dark:text-slate-600 text-sm">
+      <div className="h-72 w-full flex items-center justify-center text-slate-400 text-sm">
         No revenue data yet. Orders will appear here.
       </div>
     );
@@ -31,27 +31,27 @@ export const RevenueAreaChart: React.FC = () => {
 
   return (
     <div className="h-72 w-full text-xs">
-      <ResponsiveContainer width="100%" height="100%">
+      <ResponsiveContainer width="100%" height={280}>
         <AreaChart
           data={chartData}
           margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
         >
           <defs>
             <linearGradient id="revenueGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#4F46E5" stopOpacity={0.25} />
+              <stop offset="5%" stopColor="#4F46E5" stopOpacity={0.2} />
               <stop offset="95%" stopColor="#4F46E5" stopOpacity={0} />
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" className="dark:stroke-slate-800" />
+          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F1F5F9" />
           <XAxis
             dataKey="month"
-            stroke="#94A3B8"
+            stroke="#64748B"
             tickLine={false}
             axisLine={false}
             dy={10}
           />
           <YAxis
-            stroke="#94A3B8"
+            stroke="#64748B"
             tickLine={false}
             axisLine={false}
             dx={-10}
@@ -59,11 +59,11 @@ export const RevenueAreaChart: React.FC = () => {
           />
           <Tooltip
             contentStyle={{
-              backgroundColor: 'hsl(var(--card))',
-              borderColor: 'hsl(var(--border))',
+              backgroundColor: '#FFFFFF',
+              borderColor: '#E2E8F0',
               borderRadius: '0.75rem',
-              color: 'hsl(var(--foreground))',
-              boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1)',
+              color: '#111827',
+              boxShadow: '0 10px 15px -3px rgba(0,0,0,0.08)',
             }}
             formatter={(value: any) => [`$${value.toLocaleString()}`, 'Revenue']}
           />

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Mail, Lock, Eye, EyeOff, Sparkles } from 'lucide-react';
+import { Mail, Lock, Eye, EyeOff } from 'lucide-react';
 import { toast } from 'sonner';
 import { loginSchema } from '../../lib/validators';
 import type { LoginInput } from '../../lib/validators';
@@ -12,7 +12,6 @@ import { Tooltip } from '../ui/Tooltip';
 import { Dialog } from '../ui/Dialog';
 import { Avatar } from '../ui/Avatar';
 import { useGoogleLogin } from '@react-oauth/google';
-import { jwtDecode } from 'jwt-decode';
 
 interface LoginFormProps {
   onSuccess: () => void;
@@ -110,7 +109,6 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSuccess }) => {
 
   const onSubmit = async (data: LoginInput) => {
     setLoading(true);
-    // Simulate API authorization round-trip
     await new Promise((resolve) => setTimeout(resolve, 1500));
     
     login(data.email);
@@ -140,7 +138,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSuccess }) => {
   return (
     <div className="w-full max-w-sm flex flex-col gap-6">
       <div className="flex flex-col gap-2 text-center">
-        <h2 className="text-2xl font-bold tracking-tight text-slate-800 dark:text-slate-100 select-none">
+        <h2 className="text-2xl font-bold tracking-tight text-slate-800 select-none">
           Sign In
         </h2>
       </div>
@@ -170,7 +168,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSuccess }) => {
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 outline-none cursor-pointer"
+              className="p-1 text-slate-400 hover:text-slate-600 outline-none cursor-pointer"
             >
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
@@ -179,11 +177,11 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSuccess }) => {
 
         {/* Bottom controls */}
         <div className="flex items-center justify-between mt-1 text-xs">
-          <label className="flex items-center gap-2 text-slate-500 dark:text-slate-400 cursor-pointer select-none font-medium">
+          <label className="flex items-center gap-2 text-slate-500 cursor-pointer select-none font-medium">
             <input
               type="checkbox"
               {...register('rememberMe')}
-              className="rounded border-slate-350 text-primary focus:ring-primary accent-primary h-4.5 w-4.5 cursor-pointer"
+              className="rounded border-slate-300 text-primary focus:ring-primary h-4.5 w-4.5 cursor-pointer"
             />
             Remember me
           </label>
@@ -204,9 +202,9 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSuccess }) => {
 
       {/* Separator */}
       <div className="relative flex py-2 items-center select-none">
-        <div className="flex-grow border-t border-slate-200 dark:border-slate-800"></div>
+        <div className="flex-grow border-t border-slate-200"></div>
         <span className="flex-shrink mx-4 text-xs text-slate-400 font-semibold tracking-wider uppercase">Or</span>
-        <div className="flex-grow border-t border-slate-200 dark:border-slate-800"></div>
+        <div className="flex-grow border-t border-slate-200"></div>
       </div>
 
       {/* Social Google Trigger */}
@@ -215,7 +213,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSuccess }) => {
           <Button
             type="button"
             variant="outline"
-            className="w-full gap-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-850 dark:border-slate-800"
+            className="w-full gap-2 text-slate-550 hover:bg-slate-50 border-slate-200"
             onClick={handleGoogleClick}
             loading={loading && !googleChooserOpen}
           >
@@ -274,6 +272,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSuccess }) => {
           </div>
         </form>
       </Dialog>
+      
       {/* Dialog: Google Account Chooser */}
       <Dialog
         isOpen={googleChooserOpen}
@@ -282,18 +281,18 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSuccess }) => {
         description="Choose a Google Account to authorize login access to PulseCRM."
         size="sm"
       >
-        <div className="flex flex-col gap-2.5 mt-4 divide-y divide-slate-100 dark:divide-slate-850">
+        <div className="flex flex-col gap-2.5 mt-4 divide-y divide-slate-100">
           {mockGoogleAccounts.map((acc) => (
             <button
               key={acc.email}
               type="button"
               onClick={() => handleSelectMockAccount(acc)}
-              className="flex items-center gap-3.5 w-full py-3.5 text-left hover:bg-slate-50 dark:hover:bg-slate-850 rounded-xl transition-colors cursor-pointer select-none px-2"
+              className="flex items-center gap-3.5 w-full py-3.5 text-left hover:bg-slate-50 rounded-xl transition-colors cursor-pointer select-none px-2"
             >
               <Avatar src={acc.avatar} name={acc.name} size="md" />
               <div className="flex-1 min-w-0">
-                <p className="text-xs font-bold text-slate-800 dark:text-slate-200">{acc.name}</p>
-                <p className="text-[10px] text-slate-400 dark:text-slate-500 font-medium">{acc.email}</p>
+                <p className="text-xs font-bold text-slate-800">{acc.name}</p>
+                <p className="text-[10px] text-slate-400 font-medium">{acc.email}</p>
               </div>
             </button>
           ))}

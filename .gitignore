@@ -11,12 +11,13 @@ node_modules
 dist
 dist-ssr
 *.local
+# Keep real secrets out of version control
 .env
-.env.example
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
+# .env.example IS committed — it's the safe template for other developers
 
 # Editor directories and files
 .vscode/*

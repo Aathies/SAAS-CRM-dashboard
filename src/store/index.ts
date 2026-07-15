@@ -1,7 +1,32 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { Customer, Order, Activity, KPI, OrderStatus } from '../types';
-import { initialCustomers, initialOrders, initialActivities, initialKPI } from '../data/mockData';
+import type { 
+  Customer, 
+  Order, 
+  Activity, 
+  KPI, 
+  OrderStatus, 
+  Deal, 
+  Workflow, 
+  AutomationLog, 
+  TeamRep, 
+  TeamTask, 
+  BillingInvoice, 
+  Message 
+} from '../types';
+import { 
+  initialCustomers, 
+  initialOrders, 
+  initialActivities, 
+  initialKPI,
+  initialDeals,
+  initialWorkflows,
+  initialAutomationLogs,
+  initialTeamReps,
+  initialTeamTasks,
+  initialBillingInvoices,
+  initialMessages
+} from '../data/mockData';
 
 interface User {
   name: string;
@@ -18,8 +43,7 @@ interface ActiveSession {
 }
 
 interface AppSettings {
-  theme: 'light' | 'dark' | 'system';
-  accentColor: string; // hex or tailwind class name
+  accentColor: string;
   emailNotifications: {
     marketing: boolean;
     security: boolean;
@@ -72,6 +96,33 @@ interface AppState {
   // Settings & Accent Slice
   settings: AppSettings;
   updateSettings: (updates: Partial<AppSettings>) => void;
+
+  // Deals (Sales Pipeline) Slice
+  deals: Deal[];
+  addDeal: (deal: Omit<Deal, 'id'>) => void;
+  updateDealStage: (id: string, stage: Deal['stage']) => void;
+  deleteDeal: (id: string) => void;
+
+  // Automations Slice
+  workflows: Workflow[];
+  automationLogs: AutomationLog[];
+  toggleWorkflow: (id: string) => void;
+  addAutomationLog: (log: Omit<AutomationLog, 'id' | 'timestamp'>) => void;
+
+  // Team Slice
+  teamReps: TeamRep[];
+  teamTasks: TeamTask[];
+  addTask: (task: Omit<TeamTask, 'id'>) => void;
+  toggleTask: (id: string) => void;
+  deleteTask: (id: string) => void;
+
+  // Billing Integration Slice
+  billingInvoices: BillingInvoice[];
+  addBillingInvoice: (invoice: Omit<BillingInvoice, 'id'>) => void;
+
+  // Communications Slice
+  messages: Message[];
+  addMessage: (message: Omit<Message, 'id' | 'timestamp'>) => void;
 }
 
 export const useStore = create<AppState>()(
@@ -90,11 +141,14 @@ export const useStore = create<AppState>()(
             name: formattedName,
             email,
             avatar: `https://api.dicebear.com/7.x/adventurer/svg?seed=${formattedName}`
-          }
+          },
+          activeSessions: [
+            { id: 'sess-1', device: 'Chrome on Windows (Current)', ip: '192.168.1.1', lastActive: 'Active Now' }
+          ]
         });
       },
       logout: () => {
-        set({ isAuthenticated: false, user: null });
+        set({ isAuthenticated: false, user: null, activeSessions: [] });
       },
       updateProfile: (profile) => {
         set((state) => ({
@@ -115,12 +169,15 @@ export const useStore = create<AppState>()(
           id: `CUST-${String(get().customers.length + 1).padStart(3, '0')}`,
           lastContact: new Date().toISOString().split('T')[0],
           orderIds: [],
-          notes: []
+          notes: [],
+          mrr: cust.mrr || (cust.plan === 'Enterprise' ? 4000 : cust.plan === 'Growth' ? 2000 : cust.plan === 'Starter' ? 500 : 0),
+          arr: (cust.mrr || (cust.plan === 'Enterprise' ? 4000 : cust.plan === 'Growth' ? 2000 : cust.plan === 'Starter' ? 500 : 0)) * 12,
+          healthScore: cust.healthScore || 80,
+          renewalDate: cust.renewalDate || new Date(Date.now() + 180 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+          totalOrders: 0,
+          subscriptionStatus: cust.subscriptionStatus || (cust.plan === 'Free' ? 'Trial' : 'Active')
         };
-        set((state) => {
-          const updated = [newCustomer, ...state.customers];
-          return { customers: updated };
-        });
+        set((state) => ({ customers: [newCustomer, ...state.customers] }));
         get().addActivity({
           type: 'customer',
           title: 'Customer Added',
@@ -132,6 +189,7 @@ export const useStore = create<AppState>()(
         set((state) => ({
           customers: state.customers.map((c) => (c.id === id ? { ...c, ...updates } : c))
         }));
+        get().updateKPIs();
       },
       deleteCustomer: (id) => {
         const customer = get().customers.find(c => c.id === id);
@@ -161,7 +219,6 @@ export const useStore = create<AppState>()(
         set((state) => ({
           customers: state.customers.map((c) => {
             if (ids.includes(c.id)) {
-              // merge unique tags
               const mergedTags = Array.from(new Set([...c.tags, ...tags]));
               return { ...c, tags: mergedTags };
             }
@@ -183,7 +240,6 @@ export const useStore = create<AppState>()(
       },
       importCustomers: (imported) => {
         set((state) => {
-          // merge and prevent duplicate email/id conflicts
           const existingEmails = new Set(state.customers.map((c) => c.email));
           const filteredImport = imported.filter((c) => !existingEmails.has(c.email));
           
@@ -196,7 +252,11 @@ export const useStore = create<AppState>()(
               id: c.id || `CUST-${String(index++).padStart(3, '0')}`,
               notes: c.notes || [],
               orderIds: c.orderIds || [],
-              tags: c.tags || ['Imported']
+              tags: c.tags || ['Imported'],
+              mrr: c.mrr || (c.plan === 'Enterprise' ? 4000 : c.plan === 'Growth' ? 2000 : c.plan === 'Starter' ? 500 : 0),
+              arr: (c.mrr || (c.plan === 'Enterprise' ? 4000 : c.plan === 'Growth' ? 2000 : c.plan === 'Starter' ? 500 : 0)) * 12,
+              healthScore: c.healthScore || 75,
+              subscriptionStatus: c.subscriptionStatus || (c.plan === 'Free' ? 'Trial' : 'Active')
             });
           });
           
@@ -227,7 +287,6 @@ export const useStore = create<AppState>()(
             if (o.id === id) {
               const historyItem = { status, timestamp };
               const currentHistory = o.history || [];
-              // Prevent duplicate status step in history if latest is same
               const isDuplicate = currentHistory[currentHistory.length - 1]?.status === status;
               return {
                 ...o,
@@ -240,7 +299,6 @@ export const useStore = create<AppState>()(
           return { orders: updatedOrders };
         });
 
-        // Trigger log event
         const order = get().orders.find((o) => o.id === id);
         if (order) {
           get().addActivity({
@@ -249,6 +307,7 @@ export const useStore = create<AppState>()(
             description: `Order ${id} for ${order.customerName} updated to ${status}.`
           });
         }
+        get().updateKPIs();
       },
       deleteOrder: (id) => {
         const orderIndex = get().orders.findIndex((o) => o.id === id);
@@ -298,7 +357,7 @@ export const useStore = create<AppState>()(
           timestamp: new Date().toISOString()
         };
         set((state) => ({
-          activities: [newAct, ...state.activities.slice(0, 49)] // Cap at 50 activities
+          activities: [newAct, ...state.activities.slice(0, 49)]
         }));
       },
 
@@ -307,41 +366,80 @@ export const useStore = create<AppState>()(
       updateKPIs: () => {
         const orders = get().orders;
         const customers = get().customers;
+        const deals = get().deals;
 
-        // Compute total revenue (Completed & Shipped & Processing & Pending - let's count all non-cancelled)
+        // Total Revenue (Non-cancelled orders)
         const activeOrders = orders.filter(o => o.status !== 'Cancelled');
         const totalRevenue = activeOrders.reduce((sum, o) => sum + o.amount, 0);
 
-        // Active customers (status is Active)
-        const activeCustomers = customers.filter(c => c.status === 'Active').length;
+        // Active Customers
+        const activeCustomers = customers.filter(c => c.status === 'Active' || c.status === 'VIP').length;
 
-        // New customers (e.g. registered in July 2026, let's look at lastContact or tag)
-        // For simplicity: active customers that are not churned and have tags of Leads/Active
+        // New Customers This Month (July 2026)
         const newCustomersThisMonth = customers.filter(c => c.status !== 'Churned' && c.lastContact.startsWith('2026-07')).length;
 
-        // Churn rate
+        // Churn Rate
         const totalCust = customers.length;
         const churnedCust = customers.filter(c => c.status === 'Churned').length;
         const churnRate = totalCust > 0 ? parseFloat(((churnedCust / totalCust) * 100).toFixed(1)) : 0;
 
+        // Advanced Metrics
+        // MRR: Sum of customer mrr fields
+        const mrr = customers.filter(c => c.subscriptionStatus === 'Active' || c.subscriptionStatus === 'Trial').reduce((sum, c) => sum + (c.mrr || 0), 0);
+        const arr = mrr * 12;
+
+        const activeSubscriptions = customers.filter(c => c.subscriptionStatus === 'Active').length;
+
+        // Average Customer LTV
+        const totalLtv = customers.reduce((sum, c) => sum + (c.ltv || 0), 0);
+        const ltv = totalCust > 0 ? Math.round(totalLtv / totalCust) : 0;
+
+        // ARPU
+        const arpu = activeCustomers > 0 ? Math.round(mrr / activeCustomers) : 0;
+
+        // Conversion Rate (Closed Won vs Closed Won + Closed Lost)
+        const wonDeals = deals.filter(d => d.stage === 'Closed Won').length;
+        const lostDeals = deals.filter(d => d.stage === 'Closed Lost').length;
+        const totalClosedDeals = wonDeals + lostDeals;
+        const conversionRate = totalClosedDeals > 0 ? parseFloat(((wonDeals / totalClosedDeals) * 100).toFixed(1)) : 0;
+
+        const openDeals = deals.filter(d => d.stage !== 'Closed Won' && d.stage !== 'Closed Lost').length;
+        const closedDeals = totalClosedDeals;
+
+        // Pipeline Value (Sum of values of all open deals)
+        const pipelineValue = deals
+          .filter(d => d.stage !== 'Closed Won' && d.stage !== 'Closed Lost')
+          .reduce((sum, d) => sum + d.value, 0);
+
         set({
           kpi: {
             totalRevenue,
-            revenueGrowth: 14.2, // Mock growth values relative to previous Q
+            revenueGrowth: 14.8,
             activeCustomers,
-            customerGrowth: 6.8,
+            customerGrowth: 8.2,
             newCustomersThisMonth,
-            newCustomerGrowth: 18.5,
+            newCustomerGrowth: 12.5,
             churnRate,
-            churnGrowth: -0.4
+            churnGrowth: -1.2,
+            mrr,
+            mrrGrowth: 15.6,
+            arr,
+            arrGrowth: 15.6,
+            activeSubscriptions,
+            activeSubscriptionsGrowth: 10.4,
+            ltv,
+            arpu,
+            conversionRate,
+            openDeals,
+            closedDeals,
+            pipelineValue
           }
         });
       },
 
       // Settings Slice
       settings: {
-        theme: 'dark', // default theme
-        accentColor: '#4F46E5', // indigo default
+        accentColor: 'indigo',
         emailNotifications: { marketing: false, security: true, updates: true },
         pushNotifications: { marketing: false, security: true, updates: false }
       },
@@ -349,6 +447,103 @@ export const useStore = create<AppState>()(
         set((state) => ({
           settings: { ...state.settings, ...updates }
         }));
+      },
+
+      // Deals (Sales Pipeline) Slice
+      deals: initialDeals,
+      addDeal: (deal) => {
+        const newDeal: Deal = {
+          ...deal,
+          id: `DEAL-${String(get().deals.length + 1).padStart(3, '0')}`
+        };
+        set((state) => ({ deals: [newDeal, ...state.deals] }));
+        get().addActivity({
+          type: 'customer',
+          title: 'New Deal Registered',
+          description: `Deal ${newDeal.id} ($${newDeal.value.toLocaleString()}) was created for ${newDeal.customerName}.`
+        });
+        get().updateKPIs();
+      },
+      updateDealStage: (id, stage) => {
+        set((state) => ({
+          deals: state.deals.map((d) => (d.id === id ? { ...d, stage } : d))
+        }));
+        const deal = get().deals.find(d => d.id === id);
+        if (deal) {
+          get().addActivity({
+            type: 'customer',
+            title: 'Pipeline Deal Shifted',
+            description: `Deal ${id} (${deal.company}) moved to stage: ${stage}.`
+          });
+        }
+        get().updateKPIs();
+      },
+      deleteDeal: (id) => {
+        set((state) => ({
+          deals: state.deals.filter((d) => d.id !== id)
+        }));
+        get().updateKPIs();
+      },
+
+      // Automations Slice
+      workflows: initialWorkflows,
+      automationLogs: initialAutomationLogs,
+      toggleWorkflow: (id) => {
+        set((state) => ({
+          workflows: state.workflows.map((wf) => (wf.id === id ? { ...wf, isActive: !wf.isActive } : wf))
+        }));
+      },
+      addAutomationLog: (log) => {
+        const newLog: AutomationLog = {
+          ...log,
+          id: `LOG-${Date.now()}`,
+          timestamp: new Date().toISOString()
+        };
+        set((state) => ({
+          automationLogs: [newLog, ...state.automationLogs.slice(0, 49)]
+        }));
+      },
+
+      // Team Slice
+      teamReps: initialTeamReps,
+      teamTasks: initialTeamTasks,
+      addTask: (task) => {
+        const newTask: TeamTask = {
+          ...task,
+          id: `TSK-${String(get().teamTasks.length + 1).padStart(3, '0')}`
+        };
+        set((state) => ({ teamTasks: [newTask, ...state.teamTasks] }));
+      },
+      toggleTask: (id) => {
+        set((state) => ({
+          teamTasks: state.teamTasks.map((t) => (t.id === id ? { ...t, status: t.status === 'Completed' ? 'Todo' : 'Completed' } : t))
+        }));
+      },
+      deleteTask: (id) => {
+        set((state) => ({
+          teamTasks: state.teamTasks.filter((t) => t.id !== id)
+        }));
+      },
+
+      // Billing Integration Slice
+      billingInvoices: initialBillingInvoices,
+      addBillingInvoice: (invoice) => {
+        const newInvoice: BillingInvoice = {
+          ...invoice,
+          id: `INV-${String(get().billingInvoices.length + 1).padStart(3, '0')}`
+        };
+        set((state) => ({ billingInvoices: [newInvoice, ...state.billingInvoices] }));
+      },
+
+      // Communications Slice
+      messages: initialMessages,
+      addMessage: (msg) => {
+        const newMsg: Message = {
+          ...msg,
+          id: `MSG-${Date.now()}`,
+          timestamp: new Date().toISOString()
+        };
+        set((state) => ({ messages: [newMsg, ...state.messages] }));
       }
     }),
     {
@@ -360,7 +555,14 @@ export const useStore = create<AppState>()(
         orders: state.orders,
         activities: state.activities,
         settings: state.settings,
-        activeSessions: state.activeSessions
+        activeSessions: state.activeSessions,
+        deals: state.deals,
+        workflows: state.workflows,
+        automationLogs: state.automationLogs,
+        teamReps: state.teamReps,
+        teamTasks: state.teamTasks,
+        billingInvoices: state.billingInvoices,
+        messages: state.messages
       })
     }
   )

@@ -19,7 +19,7 @@ export const PipelineDonutChart: React.FC = () => {
 
   if (chartData.length === 0) {
     return (
-      <div className="h-72 w-full flex items-center justify-center text-slate-400 dark:text-slate-600 text-sm">
+      <div className="h-72 w-full flex items-center justify-center text-slate-400 text-sm">
         No orders yet. Pipeline status will appear here.
       </div>
     );
@@ -27,15 +27,15 @@ export const PipelineDonutChart: React.FC = () => {
 
   return (
     <div className="h-72 w-full text-xs flex flex-col justify-center">
-      <ResponsiveContainer width="100%" height="80%">
+      <ResponsiveContainer width="100%" height={220}>
         <PieChart>
           <Tooltip
             contentStyle={{
-              backgroundColor: 'hsl(var(--card))',
-              borderColor: 'hsl(var(--border))',
+              backgroundColor: '#FFFFFF',
+              borderColor: '#E2E8F0',
               borderRadius: '0.75rem',
-              color: 'hsl(var(--foreground))',
-              boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1)',
+              color: '#111827',
+              boxShadow: '0 10px 15px -3px rgba(0,0,0,0.08)',
             }}
           />
           <Pie
@@ -57,7 +57,7 @@ export const PipelineDonutChart: React.FC = () => {
       {/* Custom Legend */}
       <div className="flex flex-wrap justify-center gap-x-4 gap-y-1.5 mt-2 px-2 select-none">
         {chartData.map((entry, index) => (
-          <div key={`legend-${index}`} className="flex items-center gap-1.5 text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+          <div key={`legend-${index}`} className="flex items-center gap-1.5 text-[10px] font-semibold text-slate-500">
             <span
               className="h-2.5 w-2.5 rounded-full shrink-0"
               style={{ backgroundColor: COLORS[index % COLORS.length] }}

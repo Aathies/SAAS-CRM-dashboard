@@ -1,18 +1,733 @@
-import type { Customer, Order, Activity, KPI } from '../types';
+import type { Customer, Order, Activity, KPI, Deal, Workflow, AutomationLog, TeamRep, TeamTask, BillingInvoice, Message } from '../types';
 
-export const initialCustomers: Customer[] = [];
+export const initialCustomers: Customer[] = [
+  {
+    id: 'CUST-001',
+    name: 'Olivia Vance',
+    company: 'Stripe Co',
+    email: 'olivia.vance@stripe.com',
+    phone: '+1 (555) 019-2831',
+    status: 'VIP',
+    ltv: 48000,
+    lastContact: '2026-07-14',
+    avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Olivia',
+    tags: ['Enterprise', 'Tech', 'US-West'],
+    notes: [
+      { id: 'n1', content: 'Met with VP of Engineering to discuss annual contract upsell for the enterprise tier.', date: '2026-07-12' },
+      { id: 'n2', content: 'Requested API access logs for system integration check.', date: '2026-06-25' }
+    ],
+    orderIds: ['ORD-5001', 'ORD-5012', 'ORD-5034'],
+    country: 'United States',
+    industry: 'Fintech',
+    plan: 'Enterprise',
+    subscriptionStatus: 'Active',
+    mrr: 4000,
+    arr: 48000,
+    healthScore: 92,
+    renewalDate: '2027-02-15',
+    lastLogin: '2026-07-15T09:30:00Z',
+    lastActivity: 'API keys updated',
+    assignedRep: 'Liam Carter',
+    totalOrders: 3
+  },
+  {
+    id: 'CUST-002',
+    name: 'Marcus Sterling',
+    company: 'AeroGroup',
+    email: 'm.sterling@aerogroup.org',
+    phone: '+44 20 7946 0192',
+    status: 'Active',
+    ltv: 24000,
+    lastContact: '2026-07-11',
+    avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Marcus',
+    tags: ['Mid-Market', 'Aerospace', 'UK'],
+    notes: [
+      { id: 'n3', content: 'Integration support resolved. Client is highly satisfied with live chat response time.', date: '2026-07-10' }
+    ],
+    orderIds: ['ORD-5002', 'ORD-5020'],
+    country: 'United Kingdom',
+    industry: 'Aerospace',
+    plan: 'Growth',
+    subscriptionStatus: 'Active',
+    mrr: 2000,
+    arr: 24000,
+    healthScore: 85,
+    renewalDate: '2026-11-20',
+    lastLogin: '2026-07-13T14:45:00Z',
+    lastActivity: 'Configured custom webhook',
+    assignedRep: 'Sophia Martinez',
+    totalOrders: 2
+  },
+  {
+    id: 'CUST-003',
+    name: 'Elena Rostova',
+    company: 'Helix Biotech',
+    email: 'e.rostova@helixbio.de',
+    phone: '+49 89 2019 3821',
+    status: 'VIP',
+    ltv: 96000,
+    lastContact: '2026-07-15',
+    avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Elena',
+    tags: ['Enterprise', 'Healthcare', 'EU'],
+    notes: [
+      { id: 'n4', content: 'Quarterly review conducted. Client noted a 30% speedup in leads routing since transition.', date: '2026-07-15' },
+      { id: 'n5', content: 'Approved security whitepaper. Moving forward with custom SLA signing.', date: '2026-05-18' }
+    ],
+    orderIds: ['ORD-5003', 'ORD-5025', 'ORD-5045'],
+    country: 'Germany',
+    industry: 'Healthcare',
+    plan: 'Enterprise',
+    subscriptionStatus: 'Active',
+    mrr: 8000,
+    arr: 96000,
+    healthScore: 98,
+    renewalDate: '2027-05-01',
+    lastLogin: '2026-07-15T10:15:00Z',
+    lastActivity: 'Generated quarterly reports',
+    assignedRep: 'Emma Watson',
+    totalOrders: 3
+  },
+  {
+    id: 'CUST-004',
+    name: 'Kenji Sato',
+    company: 'Nippon Solar',
+    email: 'k.sato@nipponsolar.jp',
+    phone: '+81 3 5555 0143',
+    status: 'At Risk',
+    ltv: 12000,
+    lastContact: '2026-06-30',
+    avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Kenji',
+    tags: ['Mid-Market', 'Energy', 'APAC'],
+    notes: [
+      { id: 'n6', content: 'Reported bugs on the analytics sparklines. Ticket transferred to senior developer.', date: '2026-06-28' }
+    ],
+    orderIds: ['ORD-5004'],
+    country: 'Japan',
+    industry: 'Energy',
+    plan: 'Growth',
+    subscriptionStatus: 'At Risk',
+    mrr: 1000,
+    arr: 12000,
+    healthScore: 48,
+    renewalDate: '2026-08-30',
+    lastLogin: '2026-07-02T11:00:00Z',
+    lastActivity: 'Viewed settings panel',
+    assignedRep: 'Liam Carter',
+    totalOrders: 1
+  },
+  {
+    id: 'CUST-005',
+    name: 'David Vance',
+    company: 'Zola Logistics',
+    email: 'david@zolalogistics.ca',
+    phone: '+1 (416) 555-0182',
+    status: 'Active',
+    ltv: 6000,
+    lastContact: '2026-07-05',
+    avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=David',
+    tags: ['Starter', 'Logistics', 'Canada'],
+    notes: [
+      { id: 'n7', content: 'Discussed webhook configurations for invoice sync.', date: '2026-07-04' }
+    ],
+    orderIds: ['ORD-5005', 'ORD-5030'],
+    country: 'Canada',
+    industry: 'Logistics',
+    plan: 'Starter',
+    subscriptionStatus: 'Active',
+    mrr: 500,
+    arr: 6000,
+    healthScore: 82,
+    renewalDate: '2027-01-10',
+    lastLogin: '2026-07-14T16:20:00Z',
+    lastActivity: 'CSV customer imports triggered',
+    assignedRep: 'Sophia Martinez',
+    totalOrders: 2
+  },
+  {
+    id: 'CUST-006',
+    name: 'Amina Diop',
+    company: 'Sahel Telecom',
+    email: 'a.diop@saheltelecom.sn',
+    phone: '+221 33 824 0938',
+    status: 'Trial',
+    ltv: 0,
+    lastContact: '2026-07-13',
+    avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Amina',
+    tags: ['Leads', 'Telecom', 'Africa'],
+    notes: [
+      { id: 'n8', content: 'Demo scheduled. Highly interested in the CRM sales pipeline board automation logic.', date: '2026-07-13' }
+    ],
+    orderIds: [],
+    country: 'Senegal',
+    industry: 'Telecom',
+    plan: 'Free',
+    subscriptionStatus: 'Trial',
+    mrr: 0,
+    arr: 0,
+    healthScore: 78,
+    renewalDate: '2026-07-28',
+    lastLogin: '2026-07-15T08:45:00Z',
+    lastActivity: 'Logged in, added customer tests',
+    assignedRep: 'Liam Carter',
+    totalOrders: 0
+  },
+  {
+    id: 'CUST-007',
+    name: 'Carlos Mendez',
+    company: 'Guava Tech',
+    email: 'carlos@guavatech.io',
+    phone: '+52 55 5020 9182',
+    status: 'Churned',
+    ltv: 3000,
+    lastContact: '2026-04-10',
+    avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Carlos',
+    tags: ['Starter', 'Tech', 'LATAM'],
+    notes: [
+      { id: 'n9', content: 'Subscription cancelled. Reason: business downsized and budget cut.', date: '2026-04-05' }
+    ],
+    orderIds: ['ORD-5006'],
+    country: 'Mexico',
+    industry: 'Tech',
+    plan: 'Starter',
+    subscriptionStatus: 'Cancelled',
+    mrr: 0,
+    arr: 0,
+    healthScore: 10,
+    renewalDate: '2026-05-01',
+    lastLogin: '2026-04-08T18:00:00Z',
+    lastActivity: 'None',
+    assignedRep: 'Sophia Martinez',
+    totalOrders: 1
+  },
+  {
+    id: 'CUST-008',
+    name: 'Sarah Connor',
+    company: 'Skynet Solutions',
+    email: 'sconnor@skynetsol.com',
+    phone: '+1 (213) 555-1984',
+    status: 'VIP',
+    ltv: 72000,
+    lastContact: '2026-07-13',
+    avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Sarah',
+    tags: ['Enterprise', 'Security', 'US-West'],
+    notes: [
+      { id: 'n10', content: 'Requested local data residency options. Moving forward with custom server hosting contract proposal.', date: '2026-07-10' }
+    ],
+    orderIds: ['ORD-5007', 'ORD-5038'],
+    country: 'United States',
+    industry: 'Security',
+    plan: 'Enterprise',
+    subscriptionStatus: 'Active',
+    mrr: 6000,
+    arr: 72000,
+    healthScore: 90,
+    renewalDate: '2027-04-12',
+    lastLogin: '2026-07-14T20:30:00Z',
+    lastActivity: 'Changed notification configs',
+    assignedRep: 'Liam Carter',
+    totalOrders: 2
+  },
+  {
+    id: 'CUST-009',
+    name: 'John Connor',
+    company: 'Resistance Org',
+    email: 'jconnor@resistance.net',
+    phone: '+1 (213) 555-2029',
+    status: 'Trial',
+    ltv: 0,
+    lastContact: '2026-07-12',
+    avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=John',
+    tags: ['US-West', 'Nonprofit'],
+    notes: [
+      { id: 'n11', content: 'Account activated on free trial. Exploring automation features.', date: '2026-07-12' }
+    ],
+    orderIds: [],
+    country: 'United States',
+    industry: 'Security',
+    plan: 'Free',
+    subscriptionStatus: 'Trial',
+    mrr: 0,
+    arr: 0,
+    healthScore: 65,
+    renewalDate: '2026-07-26',
+    lastLogin: '2026-07-13T12:00:00Z',
+    lastActivity: 'Created workflow builder test',
+    assignedRep: 'Emma Watson',
+    totalOrders: 0
+  },
+  {
+    id: 'CUST-010',
+    name: 'Aathies K',
+    company: 'Alpha Devs',
+    email: 'aathies.k@alphadevs.co',
+    phone: '+91 98765 43210',
+    status: 'VIP',
+    ltv: 120000,
+    lastContact: '2026-07-15',
+    avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Aathies',
+    tags: ['Enterprise', 'Tech', 'India'],
+    notes: [
+      { id: 'n12', content: 'Upgraded to Premium Plus Enterprise. Requested 100 additional seat licenses.', date: '2026-07-15' }
+    ],
+    orderIds: ['ORD-5008', 'ORD-5015', 'ORD-5040', 'ORD-5050'],
+    country: 'India',
+    industry: 'Tech',
+    plan: 'Enterprise',
+    subscriptionStatus: 'Active',
+    mrr: 10000,
+    arr: 120000,
+    healthScore: 99,
+    renewalDate: '2027-06-30',
+    lastLogin: '2026-07-15T13:45:00Z',
+    lastActivity: 'Invoiced printed',
+    assignedRep: 'Emma Watson',
+    totalOrders: 4
+  },
+  {
+    id: 'CUST-011',
+    name: 'Lars Ulrich',
+    company: 'Metallum SA',
+    email: 'lars@metallum.eu',
+    phone: '+45 33 281 9283',
+    status: 'Pending',
+    ltv: 0,
+    lastContact: '2026-07-09',
+    avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Lars',
+    tags: ['Lead', 'Mining', 'Denmark'],
+    notes: [
+      { id: 'n13', content: 'Awaiting signature on custom SLA contract.', date: '2026-07-09' }
+    ],
+    orderIds: [],
+    country: 'Denmark',
+    industry: 'Manufacturing',
+    plan: 'Free',
+    subscriptionStatus: 'Trial',
+    mrr: 0,
+    arr: 0,
+    healthScore: 55,
+    renewalDate: '2026-07-24',
+    lastLogin: '2026-07-10T10:00:00Z',
+    lastActivity: 'None',
+    assignedRep: 'Liam Carter',
+    totalOrders: 0
+  },
+  {
+    id: 'CUST-012',
+    name: 'Francois Dupont',
+    company: 'Velo Paris',
+    email: 'francois@veloparis.fr',
+    phone: '+33 1 4227 7821',
+    status: 'Active',
+    ltv: 12000,
+    lastContact: '2026-07-08',
+    avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Francois',
+    tags: ['Mid-Market', 'Logistics', 'France'],
+    notes: [
+      { id: 'n14', content: 'Requested information on multi-language communication templates.', date: '2026-07-08' }
+    ],
+    orderIds: ['ORD-5009', 'ORD-5026'],
+    country: 'France',
+    industry: 'Logistics',
+    plan: 'Growth',
+    subscriptionStatus: 'Active',
+    mrr: 1000,
+    arr: 12000,
+    healthScore: 89,
+    renewalDate: '2027-02-28',
+    lastLogin: '2026-07-14T09:12:00Z',
+    lastActivity: 'Sent automated billing notification',
+    assignedRep: 'Sophia Martinez',
+    totalOrders: 2
+  },
+  {
+    id: 'CUST-013',
+    name: 'Isabella Ross',
+    company: 'Vogue Med',
+    email: 'isabella@voguemed.it',
+    phone: '+39 02 8374 8192',
+    status: 'At Risk',
+    ltv: 24000,
+    lastContact: '2026-06-25',
+    avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Isabella',
+    tags: ['Mid-Market', 'Healthcare', 'Italy'],
+    notes: [
+      { id: 'n15', content: 'Low login volume noticed. Rep checked in and resolved dashboard usage friction.', date: '2026-06-25' }
+    ],
+    orderIds: ['ORD-5010', 'ORD-5028'],
+    country: 'Italy',
+    industry: 'Healthcare',
+    plan: 'Growth',
+    subscriptionStatus: 'At Risk',
+    mrr: 2000,
+    arr: 24000,
+    healthScore: 52,
+    renewalDate: '2026-09-15',
+    lastLogin: '2026-07-01T15:30:00Z',
+    lastActivity: 'None',
+    assignedRep: 'Sophia Martinez',
+    totalOrders: 2
+  },
+  {
+    id: 'CUST-014',
+    name: 'Ahmed Mansoor',
+    company: 'Desert Sands Inc',
+    email: 'ahmed@desertsands.ae',
+    phone: '+971 4 3829 0192',
+    status: 'Active',
+    ltv: 48000,
+    lastContact: '2026-07-13',
+    avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Ahmed',
+    tags: ['Enterprise', 'Construction', 'UAE'],
+    notes: [
+      { id: 'n16', content: 'Setup training session completed for desert transport teams.', date: '2026-07-12' }
+    ],
+    orderIds: ['ORD-5011', 'ORD-5032'],
+    country: 'United Arab Emirates',
+    industry: 'Real Estate',
+    plan: 'Enterprise',
+    subscriptionStatus: 'Active',
+    mrr: 4000,
+    arr: 48000,
+    healthScore: 88,
+    renewalDate: '2027-03-01',
+    lastLogin: '2026-07-15T07:22:00Z',
+    lastActivity: 'Team members settings changed',
+    assignedRep: 'Liam Carter',
+    totalOrders: 2
+  },
+  {
+    id: 'CUST-015',
+    name: 'Emily Davis',
+    company: 'Bright Star Acad',
+    email: 'e.davis@brightstar.edu',
+    phone: '+1 (555) 018-3829',
+    status: 'Active',
+    ltv: 6000,
+    lastContact: '2026-07-07',
+    avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Emily',
+    tags: ['Starter', 'Education', 'US-East'],
+    notes: [
+      { id: 'n17', content: 'Client requested academic discount info. Approved 20% discount on renewal.', date: '2026-07-05' }
+    ],
+    orderIds: ['ORD-5013'],
+    country: 'United States',
+    industry: 'Education',
+    plan: 'Starter',
+    subscriptionStatus: 'Active',
+    mrr: 500,
+    arr: 6000,
+    healthScore: 80,
+    renewalDate: '2027-01-20',
+    lastLogin: '2026-07-14T11:40:00Z',
+    lastActivity: 'Downloaded invoices',
+    assignedRep: 'Emma Watson',
+    totalOrders: 1
+  },
+  {
+    id: 'CUST-016',
+    name: 'Sven Svensson',
+    company: 'Nordic Wood Co',
+    email: 'sven@nordicwood.se',
+    phone: '+46 8 2019 9283',
+    status: 'Active',
+    ltv: 6000,
+    lastContact: '2026-07-10',
+    avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Sven',
+    tags: ['Starter', 'Manufacturing', 'Sweden'],
+    notes: [
+      { id: 'n18', content: 'Standard welcome workflow completed successfully.', date: '2026-07-10' }
+    ],
+    orderIds: ['ORD-5014'],
+    country: 'Sweden',
+    industry: 'Manufacturing',
+    plan: 'Starter',
+    subscriptionStatus: 'Active',
+    mrr: 500,
+    arr: 6000,
+    healthScore: 84,
+    renewalDate: '2027-02-10',
+    lastLogin: '2026-07-15T09:00:00Z',
+    lastActivity: 'None',
+    assignedRep: 'Liam Carter',
+    totalOrders: 1
+  },
+  {
+    id: 'CUST-017',
+    name: 'Niklas Weber',
+    company: 'Deutsche Car',
+    email: 'niklas@deutschecar.de',
+    phone: '+49 711 9382 1029',
+    status: 'VIP',
+    ltv: 96000,
+    lastContact: '2026-07-14',
+    avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Niklas',
+    tags: ['Enterprise', 'Automotive', 'EU'],
+    notes: [
+      { id: 'n19', content: 'Enterprise SLA negotiations final stages.', date: '2026-07-14' }
+    ],
+    orderIds: ['ORD-5016', 'ORD-5036'],
+    country: 'Germany',
+    industry: 'Automotive',
+    plan: 'Enterprise',
+    subscriptionStatus: 'Active',
+    mrr: 8000,
+    arr: 96000,
+    healthScore: 96,
+    renewalDate: '2027-05-15',
+    lastLogin: '2026-07-15T11:10:00Z',
+    lastActivity: 'Configured security integration',
+    assignedRep: 'Emma Watson',
+    totalOrders: 2
+  },
+  {
+    id: 'CUST-018',
+    name: 'Yuki Tanaka',
+    company: 'Tanaka Logistics',
+    email: 'yuki@tanakalogistics.jp',
+    phone: '+81 6 6382 0918',
+    status: 'Active',
+    ltv: 24000,
+    lastContact: '2026-07-11',
+    avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Yuki',
+    tags: ['Mid-Market', 'Logistics', 'APAC'],
+    notes: [
+      { id: 'n20', content: 'Requested expansion pricing for secondary subsidiaries.', date: '2026-07-11' }
+    ],
+    orderIds: ['ORD-5017'],
+    country: 'Japan',
+    industry: 'Logistics',
+    plan: 'Growth',
+    subscriptionStatus: 'Active',
+    mrr: 2000,
+    arr: 24000,
+    healthScore: 82,
+    renewalDate: '2027-01-30',
+    lastLogin: '2026-07-15T06:40:00Z',
+    lastActivity: 'Added new team member seats',
+    assignedRep: 'Sophia Martinez',
+    totalOrders: 1
+  },
+  {
+    id: 'CUST-019',
+    name: 'Jane Doe',
+    company: 'Acme Corp',
+    email: 'jane@acme.com',
+    phone: '+1 (555) 012-3456',
+    status: 'Active',
+    ltv: 6000,
+    lastContact: '2026-07-06',
+    avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Jane',
+    tags: ['Starter', 'Retail', 'US-East'],
+    notes: [
+      { id: 'n21', content: 'Emailed support about billing history CSV formats.', date: '2026-07-05' }
+    ],
+    orderIds: ['ORD-5018'],
+    country: 'United States',
+    industry: 'Retail',
+    plan: 'Starter',
+    subscriptionStatus: 'Active',
+    mrr: 500,
+    arr: 6000,
+    healthScore: 83,
+    renewalDate: '2027-02-01',
+    lastLogin: '2026-07-15T08:50:00Z',
+    lastActivity: 'None',
+    assignedRep: 'Liam Carter',
+    totalOrders: 1
+  },
+  {
+    id: 'CUST-020',
+    name: 'Arthur Pendragon',
+    company: 'Camelot Tech',
+    email: 'king@camelottech.co.uk',
+    phone: '+44 1970 829 3829',
+    status: 'VIP',
+    ltv: 144000,
+    lastContact: '2026-07-15',
+    avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Arthur',
+    tags: ['Enterprise', 'Government', 'UK'],
+    notes: [
+      { id: 'n22', content: 'Annual VIP banquet feedback. System uptime has been perfect at 99.999%.', date: '2026-07-15' }
+    ],
+    orderIds: ['ORD-5019', 'ORD-5042'],
+    country: 'United Kingdom',
+    industry: 'Tech',
+    plan: 'Enterprise',
+    subscriptionStatus: 'Active',
+    mrr: 12000,
+    arr: 144000,
+    healthScore: 100,
+    renewalDate: '2027-06-15',
+    lastLogin: '2026-07-15T12:00:00Z',
+    lastActivity: 'Viewed security analytics logs',
+    assignedRep: 'Emma Watson',
+    totalOrders: 2
+  }
+];
 
-export const initialOrders: Order[] = [];
+// Helper to generate monthly revenue targets & cycles
+export const initialOrders: Order[] = [
+  // January 2026
+  { id: 'ORD-5001', customerId: 'CUST-001', customerName: 'Olivia Vance', customerEmail: 'olivia.vance@stripe.com', date: '2026-01-15', status: 'Delivered', amount: 4000, product: 'CRM Platform Suite', plan: 'Enterprise', billingCycle: 'Monthly', paymentMethod: 'Credit Card', renewalDate: '2026-02-15', subscriptionStatus: 'Active', history: [{ status: 'Pending', timestamp: '2026-01-15T09:00:00Z' }, { status: 'Delivered', timestamp: '2026-01-15T09:05:00Z' }] },
+  { id: 'ORD-5002', customerId: 'CUST-002', customerName: 'Marcus Sterling', customerEmail: 'm.sterling@aerogroup.org', date: '2026-01-20', status: 'Delivered', amount: 2000, product: 'CRM Platform Suite', plan: 'Growth', billingCycle: 'Monthly', paymentMethod: 'Credit Card', renewalDate: '2026-02-20', subscriptionStatus: 'Active', history: [{ status: 'Delivered', timestamp: '2026-01-20T10:00:00Z' }] },
+  { id: 'ORD-5003', customerId: 'CUST-003', customerName: 'Elena Rostova', customerEmail: 'e.rostova@helixbio.de', date: '2026-01-25', status: 'Delivered', amount: 8000, product: 'CRM Platform Suite', plan: 'Enterprise', billingCycle: 'Monthly', paymentMethod: 'Bank Transfer', renewalDate: '2026-02-25', subscriptionStatus: 'Active', history: [{ status: 'Delivered', timestamp: '2026-01-25T14:00:00Z' }] },
+  
+  // February 2026
+  { id: 'ORD-5004', customerId: 'CUST-004', customerName: 'Kenji Sato', customerEmail: 'k.sato@nipponsolar.jp', date: '2026-02-05', status: 'Delivered', amount: 1000, product: 'CRM Platform Suite', plan: 'Growth', billingCycle: 'Monthly', paymentMethod: 'PayPal', renewalDate: '2026-03-05', subscriptionStatus: 'Active', history: [{ status: 'Delivered', timestamp: '2026-02-05T09:00:00Z' }] },
+  { id: 'ORD-5005', customerId: 'CUST-005', customerName: 'David Vance', customerEmail: 'david@zolalogistics.ca', date: '2026-02-10', status: 'Delivered', amount: 500, product: 'CRM Platform Suite', plan: 'Starter', billingCycle: 'Monthly', paymentMethod: 'Credit Card', renewalDate: '2026-03-10', subscriptionStatus: 'Active', history: [{ status: 'Delivered', timestamp: '2026-02-10T10:00:00Z' }] },
+  { id: 'ORD-5006', customerId: 'CUST-007', customerName: 'Carlos Mendez', customerEmail: 'carlos@guavatech.io', date: '2026-02-15', status: 'Delivered', amount: 500, product: 'CRM Platform Suite', plan: 'Starter', billingCycle: 'Monthly', paymentMethod: 'Credit Card', renewalDate: '2026-03-15', subscriptionStatus: 'Active', history: [{ status: 'Delivered', timestamp: '2026-02-15T11:00:00Z' }] },
+  
+  // March 2026
+  { id: 'ORD-5007', customerId: 'CUST-008', customerName: 'Sarah Connor', customerEmail: 'sconnor@skynetsol.com', date: '2026-03-12', status: 'Delivered', amount: 6000, product: 'CRM Platform Suite', plan: 'Enterprise', billingCycle: 'Monthly', paymentMethod: 'Bank Transfer', renewalDate: '2026-04-12', subscriptionStatus: 'Active', history: [{ status: 'Delivered', timestamp: '2026-03-12T16:00:00Z' }] },
+  { id: 'ORD-5008', customerId: 'CUST-010', customerName: 'Aathies K', customerEmail: 'aathies.k@alphadevs.co', date: '2026-03-18', status: 'Delivered', amount: 10000, product: 'CRM Platform Suite', plan: 'Enterprise', billingCycle: 'Monthly', paymentMethod: 'Credit Card', renewalDate: '2026-04-18', subscriptionStatus: 'Active', history: [{ status: 'Delivered', timestamp: '2026-03-18T10:00:00Z' }] },
+  { id: 'ORD-5009', customerId: 'CUST-012', customerName: 'Francois Dupont', customerEmail: 'francois@veloparis.fr', date: '2026-03-25', status: 'Delivered', amount: 1000, product: 'CRM Platform Suite', plan: 'Growth', billingCycle: 'Monthly', paymentMethod: 'Credit Card', renewalDate: '2026-04-25', subscriptionStatus: 'Active', history: [{ status: 'Delivered', timestamp: '2026-03-25T11:00:00Z' }] },
+  
+  // April 2026
+  { id: 'ORD-5010', customerId: 'CUST-013', customerName: 'Isabella Ross', customerEmail: 'isabella@voguemed.it', date: '2026-04-05', status: 'Delivered', amount: 2000, product: 'CRM Platform Suite', plan: 'Growth', billingCycle: 'Monthly', paymentMethod: 'PayPal', renewalDate: '2026-05-05', subscriptionStatus: 'Active', history: [{ status: 'Delivered', timestamp: '2026-04-05T15:00:00Z' }] },
+  { id: 'ORD-5011', customerId: 'CUST-014', customerName: 'Ahmed Mansoor', customerEmail: 'ahmed@desertsands.ae', date: '2026-04-10', status: 'Delivered', amount: 4000, product: 'CRM Platform Suite', plan: 'Enterprise', billingCycle: 'Monthly', paymentMethod: 'Bank Transfer', renewalDate: '2026-05-10', subscriptionStatus: 'Active', history: [{ status: 'Delivered', timestamp: '2026-04-10T12:00:00Z' }] },
+  { id: 'ORD-5012', customerId: 'CUST-001', customerName: 'Olivia Vance', customerEmail: 'olivia.vance@stripe.com', date: '2026-04-15', status: 'Delivered', amount: 4000, product: 'AI Insights Pack', plan: 'Enterprise', billingCycle: 'Monthly', paymentMethod: 'Credit Card', renewalDate: '2026-05-15', subscriptionStatus: 'Active', history: [{ status: 'Delivered', timestamp: '2026-04-15T09:30:00Z' }] },
+  
+  // May 2026
+  { id: 'ORD-5013', customerId: 'CUST-015', customerName: 'Emily Davis', customerEmail: 'e.davis@brightstar.edu', date: '2026-05-20', status: 'Delivered', amount: 500, product: 'CRM Platform Suite', plan: 'Starter', billingCycle: 'Monthly', paymentMethod: 'Credit Card', renewalDate: '2026-06-20', subscriptionStatus: 'Active', history: [{ status: 'Delivered', timestamp: '2026-05-20T10:00:00Z' }] },
+  { id: 'ORD-5014', customerId: 'CUST-016', customerName: 'Sven Svensson', customerEmail: 'sven@nordicwood.se', date: '2026-05-22', status: 'Delivered', amount: 500, product: 'CRM Platform Suite', plan: 'Starter', billingCycle: 'Monthly', paymentMethod: 'Credit Card', renewalDate: '2026-06-22', subscriptionStatus: 'Active', history: [{ status: 'Delivered', timestamp: '2026-05-22T08:00:00Z' }] },
+  { id: 'ORD-5015', customerId: 'CUST-010', customerName: 'Aathies K', customerEmail: 'aathies.k@alphadevs.co', date: '2026-05-28', status: 'Delivered', amount: 10000, product: 'API Integration Suite', plan: 'Enterprise', billingCycle: 'Monthly', paymentMethod: 'Credit Card', renewalDate: '2026-06-28', subscriptionStatus: 'Active', history: [{ status: 'Delivered', timestamp: '2026-05-28T09:00:00Z' }] },
+  
+  // June 2026
+  { id: 'ORD-5016', customerId: 'CUST-017', customerName: 'Niklas Weber', customerEmail: 'niklas@deutschecar.de', date: '2026-06-15', status: 'Delivered', amount: 8000, product: 'CRM Platform Suite', plan: 'Enterprise', billingCycle: 'Monthly', paymentMethod: 'Bank Transfer', renewalDate: '2026-07-15', subscriptionStatus: 'Active', history: [{ status: 'Delivered', timestamp: '2026-06-15T11:00:00Z' }] },
+  { id: 'ORD-5017', customerId: 'CUST-018', customerName: 'Yuki Tanaka', customerEmail: 'yuki@tanakalogistics.jp', date: '2026-06-20', status: 'Delivered', amount: 2000, product: 'CRM Platform Suite', plan: 'Growth', billingCycle: 'Monthly', paymentMethod: 'Credit Card', renewalDate: '2026-07-20', subscriptionStatus: 'Active', history: [{ status: 'Delivered', timestamp: '2026-06-20T08:30:00Z' }] },
+  { id: 'ORD-5018', customerId: 'CUST-019', customerName: 'Jane Doe', customerEmail: 'jane@acme.com', date: '2026-06-22', status: 'Delivered', amount: 500, product: 'CRM Platform Suite', plan: 'Starter', billingCycle: 'Monthly', paymentMethod: 'Credit Card', renewalDate: '2026-07-22', subscriptionStatus: 'Active', history: [{ status: 'Delivered', timestamp: '2026-06-22T10:00:00Z' }] },
+  { id: 'ORD-5019', customerId: 'CUST-020', customerName: 'Arthur Pendragon', customerEmail: 'king@camelottech.co.uk', date: '2026-06-25', status: 'Delivered', amount: 12000, product: 'CRM Platform Suite', plan: 'Enterprise', billingCycle: 'Monthly', paymentMethod: 'Bank Transfer', renewalDate: '2026-07-25', subscriptionStatus: 'Active', history: [{ status: 'Delivered', timestamp: '2026-06-25T13:00:00Z' }] },
 
-export const initialActivities: Activity[] = [];
+  // July 2026 (Live data)
+  { id: 'ORD-5020', customerId: 'CUST-002', customerName: 'Marcus Sterling', customerEmail: 'm.sterling@aerogroup.org', date: '2026-07-01', status: 'Delivered', amount: 2000, product: 'AI Insights Pack', plan: 'Growth', billingCycle: 'Monthly', paymentMethod: 'Credit Card', renewalDate: '2026-08-01', subscriptionStatus: 'Active', history: [{ status: 'Delivered', timestamp: '2026-07-01T09:00:00Z' }] },
+  { id: 'ORD-5025', customerId: 'CUST-003', customerName: 'Elena Rostova', customerEmail: 'e.rostova@helixbio.de', date: '2026-07-02', status: 'Delivered', amount: 8000, product: 'API Integration Suite', plan: 'Enterprise', billingCycle: 'Monthly', paymentMethod: 'Bank Transfer', renewalDate: '2026-08-02', subscriptionStatus: 'Active', history: [{ status: 'Delivered', timestamp: '2026-07-02T10:00:00Z' }] },
+  { id: 'ORD-5026', customerId: 'CUST-012', customerName: 'Francois Dupont', customerEmail: 'francois@veloparis.fr', date: '2026-07-03', status: 'Delivered', amount: 1000, product: 'API Integration Suite', plan: 'Growth', billingCycle: 'Monthly', paymentMethod: 'Credit Card', renewalDate: '2026-08-03', subscriptionStatus: 'Active', history: [{ status: 'Delivered', timestamp: '2026-07-03T11:00:00Z' }] },
+  { id: 'ORD-5028', customerId: 'CUST-013', customerName: 'Isabella Ross', customerEmail: 'isabella@voguemed.it', date: '2026-07-04', status: 'Processing', amount: 2000, product: 'API Integration Suite', plan: 'Growth', billingCycle: 'Monthly', paymentMethod: 'PayPal', renewalDate: '2026-08-04', subscriptionStatus: 'At Risk', history: [{ status: 'Pending', timestamp: '2026-07-04T12:00:00Z' }, { status: 'Processing', timestamp: '2026-07-05T09:00:00Z' }] },
+  { id: 'ORD-5030', customerId: 'CUST-005', customerName: 'David Vance', customerEmail: 'david@zolalogistics.ca', date: '2026-07-04', status: 'Delivered', amount: 500, product: 'AI Insights Pack', plan: 'Starter', billingCycle: 'Monthly', paymentMethod: 'Credit Card', renewalDate: '2026-08-04', subscriptionStatus: 'Active', history: [{ status: 'Delivered', timestamp: '2026-07-04T13:00:00Z' }] },
+  { id: 'ORD-5032', customerId: 'CUST-014', customerName: 'Ahmed Mansoor', customerEmail: 'ahmed@desertsands.ae', date: '2026-07-05', status: 'Delivered', amount: 4000, product: 'AI Insights Pack', plan: 'Enterprise', billingCycle: 'Monthly', paymentMethod: 'Bank Transfer', renewalDate: '2026-08-05', subscriptionStatus: 'Active', history: [{ status: 'Delivered', timestamp: '2026-07-05T14:00:00Z' }] },
+  { id: 'ORD-5034', customerId: 'CUST-001', customerName: 'Olivia Vance', customerEmail: 'olivia.vance@stripe.com', date: '2026-07-06', status: 'Processing', amount: 4000, product: 'API Integration Suite', plan: 'Enterprise', billingCycle: 'Monthly', paymentMethod: 'Credit Card', renewalDate: '2026-08-06', subscriptionStatus: 'Active', history: [{ status: 'Pending', timestamp: '2026-07-06T10:00:00Z' }, { status: 'Processing', timestamp: '2026-07-06T11:00:00Z' }] },
+  { id: 'ORD-5036', customerId: 'CUST-017', customerName: 'Niklas Weber', customerEmail: 'niklas@deutschecar.de', date: '2026-07-07', status: 'Pending', amount: 8000, product: 'API Integration Suite', plan: 'Enterprise', billingCycle: 'Monthly', paymentMethod: 'Bank Transfer', renewalDate: '2026-08-07', subscriptionStatus: 'Active', history: [{ status: 'Pending', timestamp: '2026-07-07T12:00:00Z' }] },
+  { id: 'ORD-5038', customerId: 'CUST-008', customerName: 'Sarah Connor', customerEmail: 'sconnor@skynetsol.com', date: '2026-07-08', status: 'Delivered', amount: 6000, product: 'AI Insights Pack', plan: 'Enterprise', billingCycle: 'Monthly', paymentMethod: 'Bank Transfer', renewalDate: '2026-08-08', subscriptionStatus: 'Active', history: [{ status: 'Delivered', timestamp: '2026-07-08T15:00:00Z' }] },
+  { id: 'ORD-5040', customerId: 'CUST-010', customerName: 'Aathies K', customerEmail: 'aathies.k@alphadevs.co', date: '2026-07-10', status: 'Shipped', amount: 10000, product: 'CRM Platform Suite', plan: 'Enterprise', billingCycle: 'Monthly', paymentMethod: 'Credit Card', renewalDate: '2026-08-10', subscriptionStatus: 'Active', history: [{ status: 'Pending', timestamp: '2026-07-10T10:00:00Z' }, { status: 'Processing', timestamp: '2026-07-10T14:00:00Z' }, { status: 'Shipped', timestamp: '2026-07-11T09:00:00Z' }] },
+  { id: 'ORD-5042', customerId: 'CUST-020', customerName: 'Arthur Pendragon', customerEmail: 'king@camelottech.co.uk', date: '2026-07-11', status: 'Delivered', amount: 12000, product: 'API Integration Suite', plan: 'Enterprise', billingCycle: 'Monthly', paymentMethod: 'Bank Transfer', renewalDate: '2026-08-11', subscriptionStatus: 'Active', history: [{ status: 'Delivered', timestamp: '2026-07-11T16:00:00Z' }] },
+  { id: 'ORD-5045', customerId: 'CUST-003', customerName: 'Elena Rostova', customerEmail: 'e.rostova@helixbio.de', date: '2026-07-12', status: 'Pending', amount: 8000, product: 'Premium Support Package', plan: 'Enterprise', billingCycle: 'Monthly', paymentMethod: 'Bank Transfer', renewalDate: '2026-08-12', subscriptionStatus: 'Active', history: [{ status: 'Pending', timestamp: '2026-07-12T11:00:00Z' }] },
+  { id: 'ORD-5050', customerId: 'CUST-010', customerName: 'Aathies K', customerEmail: 'aathies.k@alphadevs.co', date: '2026-07-15', status: 'Pending', amount: 10000, product: 'Premium Support Package', plan: 'Enterprise', billingCycle: 'Monthly', paymentMethod: 'Credit Card', renewalDate: '2026-08-15', subscriptionStatus: 'Active', history: [{ status: 'Pending', timestamp: '2026-07-15T13:00:00Z' }] },
+  
+  // Historical data for charts representation (Jan - Dec 2025)
+  { id: 'ORD-4001', customerId: 'CUST-001', customerName: 'Olivia Vance', customerEmail: 'olivia.vance@stripe.com', date: '2025-01-10', status: 'Delivered', amount: 4000, history: [] },
+  { id: 'ORD-4002', customerId: 'CUST-002', customerName: 'Marcus Sterling', customerEmail: 'm.sterling@aerogroup.org', date: '2025-02-12', status: 'Delivered', amount: 2000, history: [] },
+  { id: 'ORD-4003', customerId: 'CUST-003', customerName: 'Elena Rostova', customerEmail: 'e.rostova@helixbio.de', date: '2025-03-14', status: 'Delivered', amount: 8000, history: [] },
+  { id: 'ORD-4004', customerId: 'CUST-001', customerName: 'Olivia Vance', customerEmail: 'olivia.vance@stripe.com', date: '2025-04-10', status: 'Delivered', amount: 4000, history: [] },
+  { id: 'ORD-4005', customerId: 'CUST-008', customerName: 'Sarah Connor', customerEmail: 'sconnor@skynetsol.com', date: '2025-05-15', status: 'Delivered', amount: 6000, history: [] },
+  { id: 'ORD-4006', customerId: 'CUST-010', customerName: 'Aathies K', customerEmail: 'aathies.k@alphadevs.co', date: '2025-06-18', status: 'Delivered', amount: 10000, history: [] },
+  { id: 'ORD-4007', customerId: 'CUST-012', customerName: 'Francois Dupont', customerEmail: 'francois@veloparis.fr', date: '2025-07-20', status: 'Delivered', amount: 1000, history: [] },
+  { id: 'ORD-4008', customerId: 'CUST-014', customerName: 'Ahmed Mansoor', customerEmail: 'ahmed@desertsands.ae', date: '2025-08-22', status: 'Delivered', amount: 4000, history: [] },
+  { id: 'ORD-4009', customerId: 'CUST-017', customerName: 'Niklas Weber', customerEmail: 'niklas@deutschecar.de', date: '2025-09-12', status: 'Delivered', amount: 8000, history: [] },
+  { id: 'ORD-4010', customerId: 'CUST-020', customerName: 'Arthur Pendragon', customerEmail: 'king@camelottech.co.uk', date: '2025-10-18', status: 'Delivered', amount: 12000, history: [] },
+  { id: 'ORD-4011', customerId: 'CUST-010', customerName: 'Aathies K', customerEmail: 'aathies.k@alphadevs.co', date: '2025-11-25', status: 'Delivered', amount: 10000, history: [] },
+  { id: 'ORD-4012', customerId: 'CUST-003', customerName: 'Elena Rostova', customerEmail: 'e.rostova@helixbio.de', date: '2025-12-10', status: 'Delivered', amount: 8000, history: [] },
+  
+  // Cancelled records
+  { id: 'ORD-4100', customerId: 'CUST-007', customerName: 'Carlos Mendez', customerEmail: 'carlos@guavatech.io', date: '2026-04-05', status: 'Cancelled', amount: 3000, history: [{ status: 'Cancelled', timestamp: '2026-04-05T12:00:00Z' }] }
+];
+
+export const initialActivities: Activity[] = [
+  { id: 'ACT-1', type: 'customer', title: 'Enterprise Contract Upgraded', description: 'Aathies K (Alpha Devs) upgraded to Premium Plus Enterprise for $120,000 ARR.', timestamp: '2026-07-15T13:45:00Z' },
+  { id: 'ACT-2', type: 'payment', title: 'Payment Succeeded', description: 'Invoice INV-5003 for Helix Biotech ($8,000) processed successfully via Stripe.', timestamp: '2026-07-15T10:15:00Z' },
+  { id: 'ACT-3', type: 'automation', title: 'Welcome Campaign Dispatched', description: 'Email trigger: "Welcome Campaign" successfully dispatched to Sahel Telecom.', timestamp: '2026-07-15T08:45:00Z' },
+  { id: 'ACT-4', type: 'customer', title: 'API Configuration Updated', description: 'Olivia Vance (Stripe Co) updated production client webhook parameters.', timestamp: '2026-07-15T07:22:00Z' },
+  { id: 'ACT-5', type: 'order', title: 'New Order Pending', description: 'Order ORD-5050 registered for $10,000 for Aathies K.', timestamp: '2026-07-15T13:00:00Z' },
+  { id: 'ACT-6', type: 'system', title: 'Backup Successful', description: 'Scheduled database snapshot completed. Status: green.', timestamp: '2026-07-15T00:00:00Z' },
+  { id: 'ACT-7', type: 'customer', title: 'Meeting Scheduled', description: 'Liam Carter scheduled a discovery session with Lars Ulrich (Metallum SA).', timestamp: '2026-07-14T15:30:00Z' },
+  { id: 'ACT-8', type: 'payment', title: 'Stripe Dispute Created', description: 'Dispute filed on charge ch_92810 for $1,200 (Zola Logistics - under review).', timestamp: '2026-07-14T11:00:00Z' }
+];
 
 export const initialKPI: KPI = {
-  totalRevenue: 0,
-  revenueGrowth: 0,
-  activeCustomers: 0,
-  customerGrowth: 0,
-  newCustomersThisMonth: 0,
-  newCustomerGrowth: 0,
-  churnRate: 0,
-  churnGrowth: 0
+  totalRevenue: 285000,
+  revenueGrowth: 14.8,
+  activeCustomers: 18,
+  customerGrowth: 8.2,
+  newCustomersThisMonth: 5,
+  newCustomerGrowth: 12.5,
+  churnRate: 5.2,
+  churnGrowth: -1.2,
+  
+  // Advanced metrics
+  mrr: 45000,
+  mrrGrowth: 15.6,
+  arr: 540000,
+  arrGrowth: 15.6,
+  activeSubscriptions: 16,
+  activeSubscriptionsGrowth: 10.4,
+  ltv: 34500,
+  arpu: 2850,
+  conversionRate: 64.2,
+  openDeals: 18,
+  closedDeals: 12,
+  pipelineValue: 245000
 };
+
+export const initialDeals: Deal[] = [
+  { id: 'DEAL-001', customerName: 'John Smith', company: 'NovaTech', value: 25000, stage: 'Lead', expectedClose: '2026-08-15', rep: 'Liam Carter', priority: 'Medium' },
+  { id: 'DEAL-002', customerName: 'Emily Clark', company: 'Apex Corp', value: 45000, stage: 'Qualified', expectedClose: '2026-09-01', rep: 'Sophia Martinez', priority: 'High' },
+  { id: 'DEAL-003', customerName: 'Bruce Wayne', company: 'Wayne Ent', value: 120000, stage: 'Proposal', expectedClose: '2026-08-30', rep: 'Emma Watson', priority: 'High' },
+  { id: 'DEAL-004', customerName: 'Peter Parker', company: 'Daily Bugle', value: 8000, stage: 'Negotiation', expectedClose: '2026-07-28', rep: 'Liam Carter', priority: 'Low' },
+  { id: 'DEAL-005', customerName: 'Tony Stark', company: 'Stark Industries', value: 150000, stage: 'Closed Won', expectedClose: '2026-07-10', rep: 'Emma Watson', priority: 'High' },
+  { id: 'DEAL-006', customerName: 'Lex Luthor', company: 'LexCorp', value: 85000, stage: 'Closed Lost', expectedClose: '2026-06-15', rep: 'Sophia Martinez', priority: 'Medium' },
+  { id: 'DEAL-007', customerName: 'Selina Kyle', company: 'Cat Ltd', value: 15000, stage: 'Lead', expectedClose: '2026-08-20', rep: 'Liam Carter', priority: 'Low' },
+  { id: 'DEAL-008', customerName: 'Reed Richards', company: 'Baxter Labs', value: 65000, stage: 'Qualified', expectedClose: '2026-09-15', rep: 'Emma Watson', priority: 'High' },
+  { id: 'DEAL-009', customerName: 'Charles Xavier', company: 'X-Academy', value: 35000, stage: 'Proposal', expectedClose: '2026-08-10', rep: 'Sophia Martinez', priority: 'Medium' },
+  { id: 'DEAL-010', customerName: 'Diana Prince', company: 'Themyscira Inc', value: 95000, stage: 'Negotiation', expectedClose: '2026-07-30', rep: 'Liam Carter', priority: 'High' }
+];
+
+export const initialWorkflows: Workflow[] = [
+  { id: 'WF-1', name: 'Welcome Email Campaign', trigger: 'Customer Created', action: 'Send Email (Welcome template)', isActive: true, lastRun: '2026-07-15T08:45:00Z' },
+  { id: 'WF-2', name: 'Trial Expiry Reminder', trigger: 'Trial Ends in 3 Days', action: 'Send SMS & Push Alert', isActive: true, lastRun: '2026-07-14T09:00:00Z' },
+  { id: 'WF-3', name: 'Renewal Reminder', trigger: 'Subscription Expires in 30 Days', action: 'Email (Renewal Discount)', isActive: true, lastRun: '2026-07-15T06:00:00Z' },
+  { id: 'WF-4', name: 'Upsell Campaign', trigger: 'Health Score > 90 & LTV > 10k', action: 'Create Sales Opportunity Task', isActive: false },
+  { id: 'WF-5', name: 'Payment Failure Email', trigger: 'Invoice Payment Failed', action: 'Email & Retry in 3 Days', isActive: true, lastRun: '2026-07-14T11:00:00Z' }
+];
+
+export const initialAutomationLogs: AutomationLog[] = [
+  { id: 'LOG-1', workflowName: 'Welcome Email Campaign', status: 'Success', timestamp: '2026-07-15T08:45:00Z', details: 'Welcome email dispatched successfully to Amina Diop (Sahel Telecom).' },
+  { id: 'LOG-2', workflowName: 'Renewal Reminder', status: 'Success', timestamp: '2026-07-15T06:00:00Z', details: 'Renewal reminder dispatched to David Vance (Zola Logistics).' },
+  { id: 'LOG-3', workflowName: 'Trial Expiry Reminder', status: 'Success', timestamp: '2026-07-14T09:00:00Z', details: 'Dispatched trial alert SMS to John Connor (Resistance Org).' },
+  { id: 'LOG-4', workflowName: 'Payment Failure Email', status: 'Failed', timestamp: '2026-07-14T11:00:00Z', details: 'Mail transfer failed. SMTP connect timeout. Attempting retry in 3 days.' },
+  { id: 'LOG-5', workflowName: 'Welcome Email Campaign', status: 'Success', timestamp: '2026-07-12T12:00:00Z', details: 'Welcome email dispatched to Lars Ulrich (Metallum SA).' }
+];
+
+export const initialTeamReps: TeamRep[] = [
+  { name: 'Liam Carter', role: 'Enterprise Account Manager', dealsClosed: 14, revenue: 148000, quota: 200000, avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Liam' },
+  { name: 'Sophia Martinez', role: 'Mid-Market Sales Executive', dealsClosed: 21, revenue: 112000, quota: 150000, avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Sophia' },
+  { name: 'Emma Watson', role: 'VP of Global Accounts', dealsClosed: 9, revenue: 320000, quota: 300000, avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Emma' }
+];
+
+export const initialTeamTasks: TeamTask[] = [
+  { id: 'TSK-1', title: 'Follow up on Wayne Ent SLA', assignedTo: 'Emma Watson', dueDate: '2026-07-18', status: 'In Progress', priority: 'High' },
+  { id: 'TSK-2', title: 'Schedule demonstration with Sahel Telecom', assignedTo: 'Liam Carter', dueDate: '2026-07-16', status: 'Todo', priority: 'Medium' },
+  { id: 'TSK-3', title: 'Sync with Zola Logistics regarding Stripe dispute', assignedTo: 'Sophia Martinez', dueDate: '2026-07-17', status: 'Todo', priority: 'High' },
+  { id: 'TSK-4', title: 'Prepare onboarding documentation for Alpha Devs', assignedTo: 'Emma Watson', dueDate: '2026-07-15', status: 'Completed', priority: 'Low' },
+  { id: 'TSK-5', title: 'Identify at-risk accounts for Q3 renewals check', assignedTo: 'Liam Carter', dueDate: '2026-07-20', status: 'Todo', priority: 'Medium' }
+];
+
+export const initialBillingInvoices: BillingInvoice[] = [
+  { id: 'INV-5001', customerName: 'Olivia Vance (Stripe Co)', amount: 4000, status: 'Paid', date: '2026-07-14', gateway: 'Stripe' },
+  { id: 'INV-5002', customerName: 'Marcus Sterling (AeroGroup)', amount: 2000, status: 'Paid', date: '2026-07-11', gateway: 'Stripe' },
+  { id: 'INV-5003', customerName: 'Elena Rostova (Helix Biotech)', amount: 8000, status: 'Paid', date: '2026-07-15', gateway: 'Stripe' },
+  { id: 'INV-5004', customerName: 'Kenji Sato (Nippon Solar)', amount: 1000, status: 'Failed', date: '2026-06-30', gateway: 'Chargebee' },
+  { id: 'INV-5005', customerName: 'David Vance (Zola Logistics)', amount: 500, status: 'Paid', date: '2026-07-04', gateway: 'Razorpay' },
+  { id: 'INV-5006', customerName: 'Carlos Mendez (Guava Tech)', amount: 500, status: 'Refunded', date: '2026-04-10', gateway: 'Stripe' },
+  { id: 'INV-5007', customerName: 'Sarah Connor (Skynet Solutions)', amount: 6000, status: 'Paid', date: '2026-07-08', gateway: 'Chargebee' },
+  { id: 'INV-5008', customerName: 'Aathies K (Alpha Devs)', amount: 10000, status: 'Paid', date: '2026-07-15', gateway: 'Razorpay' },
+  { id: 'INV-5009', customerName: 'Francois Dupont (Velo Paris)', amount: 1000, status: 'Paid', date: '2026-07-03', gateway: 'Stripe' }
+];
+
+export const initialMessages: Message[] = [
+  { id: 'MSG-1', customerName: 'Olivia Vance', channel: 'email', sender: 'User', subject: 'Q3 Enterprise Renewal Quote', body: 'Hi Olivia, following up on our conversation last week, I have attached the customized renewal proposal reflecting the requested seats tier.', timestamp: '2026-07-14T10:30:00Z' },
+  { id: 'MSG-2', customerName: 'Olivia Vance', channel: 'email', sender: 'Client', subject: 'Re: Q3 Enterprise Renewal Quote', body: 'Thanks Liam! This looks great. I will route it to our finance controller for signature today.', timestamp: '2026-07-14T11:45:00Z' },
+  { id: 'MSG-3', customerName: 'Elena Rostova', channel: 'chat', sender: 'Client', body: 'We are seeing some latency issues with custom report generation webhooks in the Frankfurt zone.', timestamp: '2026-07-15T09:12:00Z' },
+  { id: 'MSG-4', customerName: 'Elena Rostova', channel: 'chat', sender: 'User', body: 'Understood Elena. I have alerted our engineering support team. They are scaling up storage memory buffers.', timestamp: '2026-07-15T09:15:00Z' },
+  { id: 'MSG-5', customerName: 'Kenji Sato', channel: 'sms', sender: 'User', body: 'Hi Kenji, our support team completed updates to your analytics panel modules. Let us know if performance is normal.', timestamp: '2026-07-05T14:30:00Z' },
+  { id: 'MSG-6', customerName: 'Lars Ulrich', channel: 'meeting', sender: 'System', body: 'Discovery session. Transcript summary: Lars Ulrich expressed strong interest in adopting CRM pipeline automations, but needs approval from global legal directors regarding data compliance rules.', timestamp: '2026-07-09T14:00:00Z' },
+  { id: 'MSG-7', customerName: 'David Vance', channel: 'comment', sender: 'User', body: 'Reviewed the Stripe dispute filed on charge ch_92810. Verified shipping logs confirm the access keys were fully utilized. Submission compiled.', timestamp: '2026-07-14T16:00:00Z' }
+];

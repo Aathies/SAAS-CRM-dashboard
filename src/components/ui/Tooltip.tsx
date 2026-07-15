@@ -48,7 +48,7 @@ export const Tooltip: React.FC<TooltipProps> = ({
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.1 }}
             className={cn(
-              'absolute z-50 px-2.5 py-1.5 text-xs font-medium text-white bg-slate-900 dark:bg-slate-950 border border-slate-800 rounded-lg shadow-lg whitespace-nowrap pointer-events-none',
+              'absolute z-50 px-2.5 py-1.5 text-xs font-medium text-white bg-slate-800 border border-slate-700 rounded-lg shadow-lg whitespace-nowrap pointer-events-none',
               getPositionClasses(),
               className
             )}
